@@ -1,0 +1,3161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Data Analyst Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1a6b3a;
+  --green-light: #e8f5ee;
+  --green-mid: #2e9e5b;
+  --green-dark: #0f4726;
+  --accent: #f0a500;
+  --accent-light: #fff8e6;
+  --red: #c0392b;
+  --red-light: #fdf0ef;
+  --blue: #1a4fa0;
+  --blue-light: #eaf0fb;
+  --purple: #5c35a8;
+  --purple-light: #f0ecfb;
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #5a5a5a;
+  --text-light: #888;
+  --border: #e0ddd5;
+  --border-dark: #c5c0b5;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lora', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ── HEADER ── */
+.hero {
+  background: var(--green-dark);
+  padding: 64px 40px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -80px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -60px;
+  width: 400px; height: 400px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(240,165,0,0.2);
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(240,165,0,0.3);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  max-width: 600px;
+  margin: 0 auto 32px;
+  font-style: italic;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+}
+.hero-stat .label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+nav a {
+  display: inline-block;
+  padding: 16px 20px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+nav a:hover, nav a.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── SECTION HEADERS ── */
+.section-header {
+  margin: 60px 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.section-header .sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-family: 'Lora', serif;
+  font-style: italic;
+}
+
+/* ── FORMULA CARDS ── */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.formula-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.formula-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.formula-header {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.formula-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--green-dark);
+}
+.formula-badge {
+  font-size: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-lookup { background: #eaf0fb; color: #1a4fa0; }
+.badge-text { background: #f0ecfb; color: #5c35a8; }
+.badge-date { background: #fff8e6; color: #a07500; }
+.badge-stat { background: #e8f5ee; color: #1a6b3a; }
+.badge-logic { background: #fdf0ef; color: #c0392b; }
+.badge-math { background: #e8f5ee; color: #1a6b3a; }
+.badge-dynamic { background: #f0ecfb; color: #5c35a8; }
+.formula-body { padding: 18px 20px; }
+.formula-purpose {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+.formula-syntax {
+  background: var(--green-dark);
+  color: #a8f0c0;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+.formula-example {
+  background: var(--green-light);
+  border-left: 3px solid var(--green-mid);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.formula-example strong {
+  font-family: 'DM Mono', monospace;
+  display: block;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.memory-trick {
+  background: var(--accent-light);
+  border: 1px dashed rgba(240,165,0,0.5);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.memory-trick::before {
+  content: '💡';
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── NESTED IFS VISUAL ── */
+.nested-box {
+  background: #f9f9f6;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-x: auto;
+}
+.nl1 { color: #1a6b3a; }
+.nl2 { color: #1a4fa0; padding-left: 20px; display: block; }
+.nl3 { color: #5c35a8; padding-left: 40px; display: block; }
+
+/* ── LEARNING PATH ── */
+.path-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 48px;
+}
+.path-steps::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--green-mid), var(--green-light));
+}
+.path-step {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.path-step::before {
+  content: attr(data-num);
+  position: absolute;
+  left: -46px;
+  top: 18px;
+  width: 36px;
+  height: 36px;
+  background: var(--green-dark);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.path-step h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--green-dark);
+}
+.path-step p { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+.path-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.path-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #b8e8cb;
+}
+
+/* ── INTERVIEW QUESTIONS ── */
+.interview-section {
+  margin-bottom: 40px;
+}
+.interview-category {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: var(--green-light);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  border-left: 4px solid var(--green-mid);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.iq-list { display: flex; flex-direction: column; gap: 12px; }
+.iq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.iq-question {
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background 0.2s;
+}
+.iq-question:hover { background: #fafaf7; }
+.iq-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--green-mid);
+  background: var(--green-light);
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.iq-q {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+}
+.iq-toggle {
+  font-size: 18px;
+  color: var(--text-light);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.iq-answer {
+  display: none;
+  padding: 0 20px 18px 52px;
+  font-size: 14px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: #fafaf8;
+  line-height: 1.8;
+}
+.iq-answer.open { display: block; }
+.iq-toggle.open { transform: rotate(45deg); }
+.iq-answer code {
+  font-family: 'DM Mono', monospace;
+  background: var(--green-dark);
+  color: #a8f0c0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.iq-answer .ans-block {
+  background: var(--green-light);
+  border-left: 3px solid var(--green-mid);
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/* ── QUIZ ── */
+#quiz-section { margin: 60px 0; }
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.quiz-top {
+  background: var(--green-dark);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.quiz-top h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+}
+.quiz-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quiz-progress-bar {
+  width: 180px;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+.quiz-progress-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+.quiz-score-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  background: rgba(240,165,0,0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(240,165,0,0.3);
+}
+
+.quiz-body { padding: 32px; }
+.quiz-question-box {
+  background: #f8f7f3;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.q-category {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--green-mid);
+  margin-bottom: 10px;
+}
+.q-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.q-code {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  background: var(--green-dark);
+  color: #a8f0c0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-top: 12px;
+  display: inline-block;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.option-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--green-mid);
+  background: var(--green-light);
+}
+.option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.option-btn.correct {
+  background: #e8f5ee;
+  border-color: var(--green-mid);
+}
+.option-btn.correct .option-letter {
+  background: var(--green-mid);
+  color: #fff;
+  border-color: var(--green-mid);
+}
+.option-btn.wrong {
+  background: #fdf0ef;
+  border-color: var(--red);
+}
+.option-btn.wrong .option-letter {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+.option-btn.reveal-correct {
+  background: #e8f5ee;
+  border-color: var(--green-mid);
+}
+.option-btn:disabled { cursor: default; }
+
+.feedback-box {
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+.feedback-box.correct-fb { background: #e8f5ee; border: 1px solid #b8e8cb; }
+.feedback-box.wrong-fb { background: #fdf0ef; border: 1px solid #f5c4bb; }
+.feedback-icon { font-size: 20px; }
+.feedback-text strong { display: block; font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 4px; }
+
+.quiz-actions { display: flex; justify-content: space-between; align-items: center; }
+.next-btn {
+  background: var(--green-dark);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.next-btn:hover { background: var(--green); transform: translateY(-1px); }
+.next-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+.skip-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.skip-btn:hover { border-color: var(--text-muted); }
+
+.quiz-result {
+  text-align: center;
+  padding: 48px 32px;
+}
+.result-ring {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid var(--green-mid);
+  background: var(--green-light);
+}
+.result-pct {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--green-dark);
+  line-height: 1;
+}
+.result-label { font-size: 12px; color: var(--green-mid); font-family: 'DM Mono', monospace; }
+.result-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.result-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 32px; font-style: italic; }
+.result-breakdown {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.breakdown-item { text-align: center; }
+.breakdown-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  display: block;
+}
+.breakdown-num.g { color: var(--green-mid); }
+.breakdown-num.r { color: var(--red); }
+.breakdown-num.b { color: var(--blue); }
+.breakdown-lbl { font-size: 12px; color: var(--text-muted); }
+.restart-btn {
+  background: var(--green-dark);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 40px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.restart-btn:hover { background: var(--green); transform: translateY(-2px); }
+
+/* ── TABLE ── */
+.tips-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.tips-table th {
+  background: var(--green-dark);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  text-align: left;
+}
+.tips-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.tips-table tr:last-child td { border-bottom: none; }
+.tips-table tr:nth-child(even) td { background: #fafaf8; }
+.tips-table td code {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ── CHEATSHEET ── */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.cheat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.cheat-item:hover { border-color: var(--green-mid); background: var(--green-light); }
+.cheat-item .fn {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--green-dark);
+  display: block;
+  margin-bottom: 3px;
+}
+.cheat-item .desc { color: var(--text-muted); font-size: 12px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--green-dark);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 32px;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* ── UTILS ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 48px 0;
+}
+.tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 2px;
+}
+
+@media (max-width: 680px) {
+  .formula-grid { grid-template-columns: 1fr; }
+  .options-grid { grid-template-columns: 1fr; }
+  .hero { padding: 40px 20px; }
+  main { padding: 24px 16px 60px; }
+  nav { padding: 0 16px; }
+  .quiz-body { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Complete Reference Guide</div>
+  <h1>Excel for <span>Data Analysts By Akash</span></h1>
+  <p>Formulas, Interview Mastery, and a Quiz to Test Your Knowledge</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">50+</span><span class="label">Formulas</span></div>
+    <div class="hero-stat"><span class="num">60</span><span class="label">Interview Q&amp;A</span></div>
+    <div class="hero-stat"><span class="num">20</span><span class="label">Quiz Questions</span></div>
+    <div class="hero-stat"><span class="num">7</span><span class="label">Learning Stages</span></div>
+  </div>
+</div>
+
+<nav>
+  <a href="#formulas" onclick="setActive(this)">📐 Formulas</a>
+  <a href="#learning-path" onclick="setActive(this)">🗺 Learning Path</a>
+  <a href="#interview" onclick="setActive(this)">💼 Interview Q&amp;A</a>
+  <a href="#quiz-section" onclick="setActive(this)">🧠 Quiz</a>
+  <a href="#cheatsheet" onclick="setActive(this)">⚡ Cheat Sheet</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     SECTION 1: FORMULAS
+══════════════════════════════════════════ -->
+<div id="formulas">
+
+<div class="section-header">
+  <div class="section-icon" style="background:#e8f5ee;">📊</div>
+  <div><h2>Core Formulas</h2><div class="sub">Math & Statistical</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">SUM</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Adds all numbers in a range or list of values.</p>
+      <div class="formula-syntax">=SUM(number1, [number2], ...)<br>=SUM(A1:A100)</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =SUM(B2:B13) → Total annual sales across 12 months<br>
+        =SUM(B2:B13, D2:D13) → Add two separate columns<br>
+        =SUM(IF(C2:C100="North",B2:B100,0)) → Region sum (Ctrl+Shift+Enter)
+      </div>
+      <div class="memory-trick">Think: <strong>SUM = Total bill at a restaurant</strong>. You're adding up every item on the cheque.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">AVERAGE</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns the arithmetic mean of a set of numbers.</p>
+      <div class="formula-syntax">=AVERAGE(number1, [number2], ...)</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =AVERAGE(B2:B13) → Mean monthly revenue<br>
+        =AVERAGEIF(C:C,"Delhi",D:D) → Avg sales only in Delhi<br>
+        Note: AVERAGE ignores blank cells but counts zeros.
+      </div>
+      <div class="memory-trick">Think: <strong>Average marks of a student</strong>. Sum ÷ Count of subjects.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">COUNT / COUNTA</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">COUNT = numbers only. COUNTA = any non-empty cell (text, numbers, dates).</p>
+      <div class="formula-syntax">=COUNT(A1:A100)   ← numbers only<br>=COUNTA(A1:A100) ← all non-empty</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =COUNT(B2:B50) → How many orders have a price entered<br>
+        =COUNTA(A2:A1000) → How many rows have any data<br>
+        =COUNTBLANK(A2:A100) → Find missing values
+      </div>
+      <div class="memory-trick"><strong>COUNT = Counting cash only. COUNTA = Counting everything in your wallet</strong> (notes, cards, receipts).</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">MAX / MIN</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns the largest (MAX) or smallest (MIN) value in a range.</p>
+      <div class="formula-syntax">=MAX(A1:A100)   =MIN(A1:A100)<br>=MAXIFS(B:B,C:C,"Delhi")</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =MAX(B:B) → Best day of sales ever<br>
+        =MIN(C2:C100) → Cheapest product price<br>
+        =MAXIFS(Sales,Region,"North",Month,"Jan") → Best North sales in Jan
+      </div>
+      <div class="memory-trick"><strong>MAX = Peak of a mountain. MIN = Valley floor.</strong> One's the ceiling, one's the floor.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">ROUND</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Rounds a number to a specified number of digits.</p>
+      <div class="formula-syntax">=ROUND(number, num_digits)<br>=ROUNDUP(A1,0)  =ROUNDDOWN(A1,2)</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =ROUND(A1,2) → ₹1247.567 → ₹1247.57 (2 decimals)<br>
+        =ROUND(A1,-3) → ₹47,839 → ₹48,000 (nearest thousand)<br>
+        =ROUNDUP(A1/7,0) → Weeks needed (always round up)
+      </div>
+      <div class="memory-trick"><strong>Negative digits round LEFT of decimal</strong>. -1 = tens, -2 = hundreds, -3 = thousands.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">STDEV.S / STDEV.P</span>
+      <span class="formula-badge badge-stat">Stat</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Measures how spread out data is. S = sample, P = entire population.</p>
+      <div class="formula-syntax">=STDEV.S(A1:A100) ← use for samples<br>=STDEV.P(A1:A100) ← use for full dataset</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =STDEV.S(B2:B50) → How consistent are daily sales?<br>
+        Low STDEV → predictable. High STDEV → volatile.<br>
+        Combine with AVERAGE to get Coefficient of Variation.
+      </div>
+      <div class="memory-trick"><strong>S = Some (sample). P = Population (all).</strong> When in doubt with business data, use .S.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">PERCENTILE</span>
+      <span class="formula-badge badge-stat">Stat</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns the k-th percentile value from a dataset.</p>
+      <div class="formula-syntax">=PERCENTILE(array, k)   k = 0 to 1<br>=PERCENTILE.INC(A1:A100, 0.9)</div>
+      <div class="formula-example">
+        <strong>Real-world example</strong>
+        =PERCENTILE(B2:B100, 0.9) → 90th percentile of delivery time<br>
+        =PERCENTILE(Salary,0.5) → Median salary (same as MEDIAN)<br>
+        =PERCENTILE(Scores,0.75) → Top 25% threshold
+      </div>
+      <div class="memory-trick"><strong>90th percentile = 90% of values fall BELOW this number.</strong> Like scoring in top 10% of a test.</div>
+    </div>
+  </div>
+
+</div><!-- end formula-grid -->
+
+<!-- Logic Formulas -->
+<div class="section-header" style="margin-top:40px">
+  <div class="section-icon" style="background:#fdf0ef;">🔀</div>
+  <div><h2>Logic & Conditional Formulas</h2><div class="sub">Decision-making in data</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">IF</span>
+      <span class="formula-badge badge-logic">Logic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns one value if a condition is TRUE, another if FALSE.</p>
+      <div class="formula-syntax">=IF(logical_test, [value_if_true], [value_if_false])</div>
+      <div class="formula-example">
+        <strong>Layered examples</strong>
+        =IF(B2>=40,"Pass","Fail") → Basic grade check<br>
+        =IF(B2>0,"Profit","Loss") → Business outcome<br>
+        =IF(C2="","Missing",C2) → Flag empty cells<br>
+        =IF(D2>AVERAGE(D:D),"Above Avg","Below")
+      </div>
+      <div class="formula-syntax" style="margin-top:10px; font-size:12px">Nested IF (up to 64 levels):<br>=IF(B2>=90,"A",IF(B2>=75,"B",IF(B2>=60,"C","D")))</div>
+      <div class="memory-trick"><strong>IF = Traffic signal</strong>. Green = do this, Red = do that.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">IFS</span>
+      <span class="formula-badge badge-logic">Logic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Checks multiple conditions without deeply nesting IF statements.</p>
+      <div class="formula-syntax">=IFS(cond1,val1, cond2,val2, ...)</div>
+      <div class="formula-example">
+        <strong>Grade example (compare nested IF vs IFS)</strong>
+      </div>
+      <div class="nested-box">
+<span class="nl1">IFS version (clean):</span>
+<span class="nl2">=IFS(B2>=90,"A",</span>
+<span class="nl3">     B2>=80,"B",</span>
+<span class="nl3">     B2>=70,"C",</span>
+<span class="nl3">     B2>=60,"D",</span>
+<span class="nl3">     TRUE,"F")</span>
+      </div>
+      <div class="memory-trick">Always end with <code style="background:var(--green-dark);color:#a8f0c0;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:12px">TRUE, "default value"</code> as a catch-all, or it errors when no condition matches.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">AND / OR / NOT</span>
+      <span class="formula-badge badge-logic">Logic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">AND = all conditions true. OR = at least one true. NOT = reverses.</p>
+      <div class="formula-syntax">=AND(cond1, cond2, ...)<br>=OR(cond1, cond2, ...)<br>=NOT(condition)</div>
+      <div class="formula-example">
+        <strong>Real-world examples</strong>
+        =IF(AND(Age>=18, Score>=50),"Eligible","No") → Both must pass<br>
+        =IF(OR(Status="VIP",Spend>10000),"Priority","Normal")<br>
+        =SUMPRODUCT((Region="North")*(Month="Jan")*Sales) → Multi-condition sum without array
+      </div>
+      <div class="memory-trick"><strong>AND = Airport security (every check must pass). OR = Restaurant (any dish available = you eat).</strong></div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">IFERROR / IFNA</span>
+      <span class="formula-badge badge-logic">Logic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Catches errors and returns a custom value instead. IFNA only catches #N/A errors.</p>
+      <div class="formula-syntax">=IFERROR(formula, value_if_error)<br>=IFNA(formula, value_if_na)</div>
+      <div class="formula-example">
+        <strong>Real-world examples</strong>
+        =IFERROR(A1/B1, 0) → Avoid #DIV/0! in reports<br>
+        =IFERROR(VLOOKUP(E2,A:B,2,0),"Not Found") → Clean lookups<br>
+        =IFNA(XLOOKUP(F2,A:A,B:B),"No Match") → Preferred with XLOOKUP
+      </div>
+      <div class="memory-trick"><strong>IFERROR = Error safety net</strong>. Prefer IFNA when you only want to catch "not found" — IFERROR hides real formula mistakes too.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Lookup Formulas -->
+<div class="section-header" style="margin-top:40px">
+  <div class="section-icon" style="background:#eaf0fb;">🔍</div>
+  <div><h2>Lookup & Reference Formulas</h2><div class="sub">The heart of data analysis</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">XLOOKUP</span>
+      <span class="formula-badge badge-lookup">Lookup</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Modern replacement for VLOOKUP. Searches any column, returns any column, no column numbers needed.</p>
+      <div class="formula-syntax">=XLOOKUP(lookup_val, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])</div>
+      <div class="formula-example">
+        <strong>Examples from basic to advanced</strong>
+        =XLOOKUP(F2, A:A, B:B) → Find name, return salary<br>
+        =XLOOKUP(F2, A:A, B:B, "Not Found") → With error handling<br>
+        =XLOOKUP(F2, A:A, C2:F100) → Return MULTIPLE columns at once!<br>
+        =XLOOKUP(1, (A:A="Delhi")*(B:B="Q1"), C:C) → Multi-condition lookup
+      </div>
+      <div class="memory-trick"><strong>XLOOKUP advantages</strong>: No column index numbers, works left-to-right AND right-to-left, returns multiple columns, built-in error handling.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">VLOOKUP</span>
+      <span class="formula-badge badge-lookup">Lookup</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Searches first column of a table, returns value from a specified column. Still widely used in older Excel files.</p>
+      <div class="formula-syntax">=VLOOKUP(lookup_val, table_array, col_index, [range_lookup])<br>range_lookup: FALSE = exact, TRUE = approximate</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =VLOOKUP(E2, A:D, 3, FALSE) → Exact match for Product Code<br>
+        =VLOOKUP(E2, A:D, 3, TRUE) → Approximate (for salary bands, tax slabs)<br>
+        ⚠ Common mistake: forgetting FALSE → returns wrong data silently!
+      </div>
+      <div class="memory-trick"><strong>V = Vertical</strong>. Looks DOWN a column. Column must be FIRST in your range. Count columns from LEFT of your selected range, not the whole sheet.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">INDEX + MATCH</span>
+      <span class="formula-badge badge-lookup">Lookup</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">The most flexible lookup combination. Can look in any direction, handles large datasets faster than VLOOKUP.</p>
+      <div class="formula-syntax">=INDEX(return_range, MATCH(lookup_val, lookup_range, 0))<br>MATCH types: 0=exact, 1=less, -1=greater</div>
+      <div class="formula-example">
+        <strong>Use cases</strong>
+        =INDEX(B:B, MATCH(E2, A:A, 0)) → Right-to-left lookup<br>
+        =INDEX(C:C, MATCH(1, (A:A=E2)*(B:B=F2), 0)) → Two-condition lookup (Ctrl+Shift+Enter)<br>
+        =INDEX(A:A, MATCH(MAX(B:B), B:B, 0)) → Find name with highest value
+      </div>
+      <div class="memory-trick"><strong>INDEX = Map grid reference. MATCH = Finds the row/column number.</strong> MATCH tells INDEX "look at row 27", INDEX fetches the value at row 27.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">MATCH / XMATCH</span>
+      <span class="formula-badge badge-lookup">Lookup</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns the POSITION (row number) of a value in a range. XMATCH is the modern version.</p>
+      <div class="formula-syntax">=MATCH(lookup_val, lookup_array, match_type)<br>=XMATCH(lookup_val, lookup_array, [match_mode], [search_mode])</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =MATCH("Delhi", A:A, 0) → Returns 5 if Delhi is in row 5<br>
+        =XMATCH("Delhi", A:A) → Same, cleaner syntax<br>
+        =XMATCH("*Ltd", A:A, 2) → Wildcard match (XMATCH only)<br>
+        =XMATCH(MAX(B:B), B:B) → Position of max value
+      </div>
+      <div class="memory-trick"><strong>MATCH returns a number (position), not the value itself.</strong> Use alone to find position, use inside INDEX to fetch the actual value.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">OFFSET</span>
+      <span class="formula-badge badge-lookup">Lookup</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns a range offset by rows and columns from a reference. Creates dynamic named ranges.</p>
+      <div class="formula-syntax">=OFFSET(reference, rows, cols, [height], [width])</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =OFFSET(A1, 2, 1) → Cell 2 rows down, 1 column right (C3)<br>
+        =OFFSET(A1, 0, 0, COUNTA(A:A), 1) → Dynamic expanding range<br>
+        =SUM(OFFSET(B1, 0, 0, 3, 1)) → Sum top 3 rows from B1
+      </div>
+      <div class="memory-trick"><strong>OFFSET = GPS coordinates</strong>. Start at a reference, move rows down, move columns right, then grab a block of [height × width] cells.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Conditional Aggregation -->
+<div class="section-header" style="margin-top:40px">
+  <div class="section-icon" style="background:#fff8e6;">📈</div>
+  <div><h2>Conditional Aggregation</h2><div class="sub">COUNTIF, SUMIF, AVERAGEIF families</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">COUNTIF / COUNTIFS</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">COUNTIF = count with one condition. COUNTIFS = count with multiple conditions.</p>
+      <div class="formula-syntax">=COUNTIF(range, criteria)<br>=COUNTIFS(range1,crit1, range2,crit2, ...)</div>
+      <div class="formula-example">
+        <strong>Real-world examples</strong>
+        =COUNTIF(Status,"Complete") → Count done tasks<br>
+        =COUNTIF(A:A,"&gt;100") → Count values above 100<br>
+        =COUNTIF(A:A,"*pvt*") → Wildcard: contains "pvt"<br>
+        =COUNTIFS(Region,"Delhi",Month,"Jan",Sales,"&gt;50000") → 3 conditions
+      </div>
+      <div class="memory-trick">Wildcards: <strong>* = any text, ? = single character</strong>. Use &amp;"&gt;"&amp;B2 to reference cell as criteria: =COUNTIF(A:A,"&gt;"&amp;B2)</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">SUMIF / SUMIFS</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Sum values matching one (SUMIF) or multiple (SUMIFS) conditions.</p>
+      <div class="formula-syntax">=SUMIF(range, criteria, [sum_range])<br>=SUMIFS(sum_range, range1,crit1, range2,crit2)</div>
+      <div class="formula-example">
+        <strong>Important note on SUMIFS</strong>
+        SUMIFS: sum_range comes FIRST (opposite of SUMIF!)<br>
+        =SUMIF(A:A,"Delhi",B:B) → Sum sales for Delhi<br>
+        =SUMIFS(C:C, A:A,"Delhi", B:B,"&gt;=2024-01-01") → Sales in Delhi this year<br>
+        =SUMIF(A:A,"&lt;&gt;Delhi",B:B) → Sum all except Delhi
+      </div>
+      <div class="memory-trick">⚠ <strong>SUMIFS puts the sum_range FIRST, then the condition pairs.</strong> This catches many people in interviews!</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">AVERAGEIF / AVERAGEIFS</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Average values matching conditions. Identical structure to SUMIF/SUMIFS.</p>
+      <div class="formula-syntax">=AVERAGEIF(range, criteria, [avg_range])<br>=AVERAGEIFS(avg_range, range1, crit1, ...)</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =AVERAGEIF(B:B,"Manager",C:C) → Avg salary of Managers<br>
+        =AVERAGEIFS(D:D, A:A,"Delhi", B:B,"Q1") → Avg Q1 Delhi score<br>
+        =AVERAGEIF(C:C,"&gt;0",C:C) → Avg of only positive values
+      </div>
+      <div class="memory-trick">Same trick: <strong>AVERAGEIFS puts average_range FIRST</strong>, then criteria pairs. Same as SUMIFS.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">SUMPRODUCT</span>
+      <span class="formula-badge badge-math">Math</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Multiplies arrays element-by-element then sums. Incredibly powerful for multi-condition calculations without Ctrl+Shift+Enter.</p>
+      <div class="formula-syntax">=SUMPRODUCT(array1, [array2], ...)<br>=SUMPRODUCT((cond1)*(cond2)*values)</div>
+      <div class="formula-example">
+        <strong>Advanced uses</strong>
+        =SUMPRODUCT((A2:A100="Delhi")*(B2:B100="Q1")*(C2:C100)) → Multi-condition sum<br>
+        =SUMPRODUCT(B2:B10*C2:C10) → Weighted total (qty × price)<br>
+        =SUMPRODUCT((A2:A100=E2)/COUNTIF(A2:A100,A2:A100)) → Count unique values
+      </div>
+      <div class="memory-trick"><strong>TRUE=1, FALSE=0</strong>. Multiplying conditions is like AND logic. Adding is like OR. The most versatile formula in Excel!</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Text Formulas -->
+<div class="section-header" style="margin-top:40px">
+  <div class="section-icon" style="background:#f0ecfb;">✏️</div>
+  <div><h2>Text Manipulation</h2><div class="sub">Data cleaning essentials</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">LEFT / RIGHT / MID</span>
+      <span class="formula-badge badge-text">Text</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Extract text from the start, end, or middle of a string.</p>
+      <div class="formula-syntax">=LEFT(text, num_chars)<br>=RIGHT(text, num_chars)<br>=MID(text, start_num, num_chars)</div>
+      <div class="formula-example">
+        <strong>Data extraction examples</strong>
+        =LEFT(A2,3) → "MUM" from "MUM-2024-001"<br>
+        =RIGHT(A2,3) → "001" from "MUM-2024-001"<br>
+        =MID(A2,5,4) → "2024" from "MUM-2024-001"<br>
+        =LEFT(A2, FIND("-",A2)-1) → Dynamic: extract before first dash
+      </div>
+      <div class="memory-trick"><strong>Left to right: L-M-R</strong>. LEFT = first N chars, RIGHT = last N chars, MID = N chars starting from position X.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">TRIM / CLEAN / SUBSTITUTE</span>
+      <span class="formula-badge badge-text">Text</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">TRIM removes extra spaces. CLEAN removes non-printable chars. SUBSTITUTE replaces specific text.</p>
+      <div class="formula-syntax">=TRIM(text)<br>=CLEAN(text)<br>=SUBSTITUTE(text, old, new, [occurrence])</div>
+      <div class="formula-example">
+        <strong>Data cleaning pipeline</strong>
+        =TRIM(A2) → "  Delhi  " → "Delhi" (remove extra spaces)<br>
+        =CLEAN(A2) → Removes line breaks, null chars from imported data<br>
+        =SUBSTITUTE(A2," ","_") → "New Delhi" → "New_Delhi"<br>
+        =TRIM(CLEAN(LOWER(A2))) → Full clean: lowercase + no spaces + no junk
+      </div>
+      <div class="memory-trick"><strong>TRIM only removes extra spaces (keeps single spaces between words)</strong>. For ALL spaces: =SUBSTITUTE(A2," ","")</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">FIND / SEARCH / LEN</span>
+      <span class="formula-badge badge-text">Text</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">FIND = case-sensitive position. SEARCH = case-insensitive. LEN = string length.</p>
+      <div class="formula-syntax">=FIND(find_text, within_text, [start_num])<br>=SEARCH(find_text, within_text)<br>=LEN(text)</div>
+      <div class="formula-example">
+        <strong>Combined uses</strong>
+        =LEN(A2) → 12 (number of characters)<br>
+        =FIND("@",A2) → Position of @ in email<br>
+        =LEFT(A2, FIND("@",A2)-1) → Extract username from email<br>
+        =MID(A2,FIND("&lt;",A2)+1,FIND("&gt;",A2)-FIND("&lt;",A2)-1) → Extract email from "Name &lt;email&gt;"
+      </div>
+      <div class="memory-trick"><strong>FIND is case-sensitive. SEARCH is not</strong>. SEARCH also supports wildcards (? and *). Always use SEARCH unless case matters.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">TEXTJOIN / CONCAT</span>
+      <span class="formula-badge badge-text">Text</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">TEXTJOIN = join with separator + ignore blanks. CONCAT = simple join (no separator).</p>
+      <div class="formula-syntax">=TEXTJOIN(delimiter, ignore_empty, text1,...)<br>=CONCAT(text1, text2, ...)</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =TEXTJOIN(", ",TRUE,A2:A10) → "Delhi, Mumbai, Chennai"<br>
+        =TEXTJOIN(" ",TRUE,B2,C2,D2) → "John Kumar Manager"<br>
+        =CONCAT(A2," - ",B2) → "Delhi - Q1"<br>
+        =TEXTJOIN(CHAR(10),TRUE,A2:A10) → Stack values with line breaks
+      </div>
+      <div class="memory-trick"><strong>TEXTJOIN is the upgrade</strong> — works on ranges, skips blanks. CONCAT is just a better &amp; operator.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">TEXT / VALUE</span>
+      <span class="formula-badge badge-text">Text</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">TEXT = convert number to formatted string. VALUE = convert text to number.</p>
+      <div class="formula-syntax">=TEXT(value, format_text)<br>=VALUE(text)</div>
+      <div class="formula-example">
+        <strong>Formatting examples</strong>
+        =TEXT(A2,"dd-mmm-yyyy") → "01-Jan-2024"<br>
+        =TEXT(A2,"₹#,##0.00") → "₹1,234.50"<br>
+        ="Sales: "&TEXT(SUM(B:B),"#,##0") → "Sales: 1,24,500"<br>
+        =VALUE(LEFT(A2,5)) → Converts "12345 ABC" → 12345
+      </div>
+      <div class="memory-trick"><strong>TEXT is for display only — result is a string you can't do math on.</strong> Use VALUE to convert back. Common issue with dates imported as text.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Date Formulas -->
+<div class="section-header" style="margin-top:40px">
+  <div class="section-icon" style="background:#fff8e6;">📅</div>
+  <div><h2>Date & Time Functions</h2><div class="sub">Time-based analysis</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">TODAY / NOW / DATE</span>
+      <span class="formula-badge badge-date">Date</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">TODAY = current date. NOW = current date+time. DATE = construct a date from parts.</p>
+      <div class="formula-syntax">=TODAY()  =NOW()<br>=DATE(year, month, day)</div>
+      <div class="formula-example">
+        <strong>Common uses</strong>
+        =TODAY()-A2 → Days since a date (age of a task/customer)<br>
+        =TODAY()+30 → Date 30 days from now<br>
+        =DATE(YEAR(A2),MONTH(A2)+1,1)-1 → Last day of the month<br>
+        =DATE(2024,1,1) → Hardcode a specific date safely
+      </div>
+      <div class="memory-trick"><strong>TODAY() recalculates every time the file opens</strong>. Useful for dashboards. Use DATE() to hardcode future/past dates without typing.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">DATEDIF / YEARFRAC</span>
+      <span class="formula-badge badge-date">Date</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">DATEDIF calculates the difference between dates. YEARFRAC for exact year fractions.</p>
+      <div class="formula-syntax">=DATEDIF(start, end, unit)<br>Units: "Y"=years, "M"=months, "D"=days, "YM"=months excluding years</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =DATEDIF(DOB,TODAY(),"Y") → Exact age in years<br>
+        =DATEDIF(A2,B2,"D") → Days between two dates<br>
+        =DATEDIF(A2,B2,"YM") → Months remaining after full years<br>
+        =DATEDIF(A2,TODAY(),"Y")&" yrs "&DATEDIF(A2,TODAY(),"YM")&" mo" → "3 yrs 4 mo"
+      </div>
+      <div class="memory-trick">⚠ <strong>DATEDIF is an undocumented function</strong> (no autocomplete!) — type it fully. It works but Microsoft hides it. Very common in HR analytics for tenure calculations.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">WEEKDAY / WORKDAY / NETWORKDAYS</span>
+      <span class="formula-badge badge-date">Date</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Work with business days and weekday logic.</p>
+      <div class="formula-syntax">=WEEKDAY(date, [return_type])<br>=WORKDAY(start, days, [holidays])<br>=NETWORKDAYS(start, end, [holidays])</div>
+      <div class="formula-example">
+        <strong>Business day examples</strong>
+        =WEEKDAY(A2,2) → 1=Mon, 7=Sun (return_type=2 for Mon-start)<br>
+        =WORKDAY(TODAY(),5) → Delivery date 5 business days out<br>
+        =NETWORKDAYS(A2,B2,Holidays) → Working days between dates<br>
+        =IF(WEEKDAY(A2,2)>5,"Weekend","Weekday") → Flag weekends
+      </div>
+      <div class="memory-trick"><strong>NETWORKDAYS = NET working days</strong>. WORKDAY returns a future date. NETWORKDAYS counts days between. Both have .INTL versions for custom weekends (e.g. Friday-Saturday off).</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Dynamic Array Formulas -->
+<div class="section-header" style="margin-top:40px">
+  <div class="section-icon" style="background:#f0ecfb;">⚡</div>
+  <div><h2>Dynamic Array Functions</h2><div class="sub">Excel 365 / 2019+ superpowers</div></div>
+</div>
+
+<div class="formula-grid">
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">FILTER</span>
+      <span class="formula-badge badge-dynamic">Dynamic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns rows/columns matching one or more conditions. Results spill automatically into adjacent cells.</p>
+      <div class="formula-syntax">=FILTER(array, include, [if_empty])</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =FILTER(A2:D100, B2:B100="Delhi") → All rows for Delhi<br>
+        =FILTER(A2:D100, (B2:B100="Delhi")*(C2:C100>100)) → Delhi AND sales&gt;100<br>
+        =FILTER(A2:D100, (B2:B100="Delhi")+(B2:B100="Mumbai")) → Delhi OR Mumbai<br>
+        =FILTER(A2:D100, B2:B100="Delhi", "No data") → Custom empty message
+      </div>
+      <div class="memory-trick"><strong>* = AND, + = OR</strong> when used inside FILTER conditions. Results auto-resize as data changes — no more manual updates.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">SORT / SORTBY</span>
+      <span class="formula-badge badge-dynamic">Dynamic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">SORT = sort by one column. SORTBY = sort by a different column or multiple.</p>
+      <div class="formula-syntax">=SORT(array, [sort_index], [sort_order], [by_col])<br>=SORTBY(array, by_array1, [order1], ...)</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =SORT(A2:C100) → Sort by first column ascending<br>
+        =SORT(A2:C100, 2, -1) → Sort by 2nd column, descending<br>
+        =SORTBY(A2:C100, C2:C100, -1) → Sort data by sales (column C) high→low<br>
+        =SORTBY(A2:C100, B2:B100, 1, C2:C100, -1) → Sort by region ASC, then sales DESC
+      </div>
+      <div class="memory-trick"><strong>1 = ascending (A→Z, 1→9), -1 = descending</strong>. SORTBY lets you sort by a column NOT in your result range.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">UNIQUE</span>
+      <span class="formula-badge badge-dynamic">Dynamic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">Returns a list of unique values from a range. Can find values appearing exactly once.</p>
+      <div class="formula-syntax">=UNIQUE(array, [by_col], [exactly_once])</div>
+      <div class="formula-example">
+        <strong>Examples</strong>
+        =UNIQUE(A2:A100) → Distinct product list<br>
+        =SORT(UNIQUE(A2:A100)) → Sorted unique list<br>
+        =UNIQUE(A2:A100,,TRUE) → Values appearing EXACTLY ONCE (no duplicates)<br>
+        =COUNTA(UNIQUE(A2:A100)) → Count of distinct values
+      </div>
+      <div class="memory-trick">Combine with SORT: <code style="background:var(--green-dark);color:#a8f0c0;padding:2px 6px;border-radius:4px;font-size:12px">=SORT(UNIQUE(range))</code> for a dynamic, always-sorted dropdown source.</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="formula-header">
+      <span class="formula-name">LET / LAMBDA</span>
+      <span class="formula-badge badge-dynamic">Dynamic</span>
+    </div>
+    <div class="formula-body">
+      <p class="formula-purpose">LET = assign variable names in formulas. LAMBDA = create custom reusable functions.</p>
+      <div class="formula-syntax">=LET(name, value, [name2, value2], ...calculation)<br>=LAMBDA([param1,...],calculation)</div>
+      <div class="formula-example">
+        <strong>LET example — complex formula made readable</strong>
+        =LET(sales, B2:B100, target, 100000, growth, (SUM(sales)-target)/target, IF(growth&gt;0,"Above","Below"))<br>
+        <br>
+        LAMBDA (via Name Manager):<br>
+        TaxCalc = LAMBDA(income, rate, income*rate)<br>
+        Then use: =TaxCalc(A2, 0.3)
+      </div>
+      <div class="memory-trick"><strong>LET = local variables in Excel</strong>. Calculate once, reuse multiple times in same formula. Huge for performance with large arrays.</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- end #formulas -->
+
+<!-- ══════════════════════════════════════════
+     SECTION 2: LEARNING PATH
+══════════════════════════════════════════ -->
+<div class="divider"></div>
+
+<div id="learning-path">
+<div class="section-header">
+  <div class="section-icon" style="background:#e8f5ee;">🗺️</div>
+  <div><h2>Data Analyst Learning Path</h2><div class="sub">7 stages from beginner to job-ready</div></div>
+</div>
+
+<div class="path-steps">
+
+  <div class="path-step" data-num="1">
+    <h3>Foundation Formulas</h3>
+    <p>Master the core 20% of formulas that cover 80% of daily work. Every data analyst uses these every single day.</p>
+    <div class="path-tags">
+      <span class="path-tag">SUM</span><span class="path-tag">AVERAGE</span><span class="path-tag">COUNT/COUNTA</span>
+      <span class="path-tag">MAX/MIN</span><span class="path-tag">IF</span><span class="path-tag">IFERROR</span>
+    </div>
+  </div>
+
+  <div class="path-step" data-num="2">
+    <h3>Lookups & References</h3>
+    <p>The most interview-tested skill. Learn XLOOKUP first (modern), then understand VLOOKUP and INDEX-MATCH for legacy files.</p>
+    <div class="path-tags">
+      <span class="path-tag">XLOOKUP</span><span class="path-tag">VLOOKUP</span><span class="path-tag">INDEX</span>
+      <span class="path-tag">MATCH</span><span class="path-tag">OFFSET</span>
+    </div>
+  </div>
+
+  <div class="path-step" data-num="3">
+    <h3>Data Cleaning</h3>
+    <p>Real-world data is messy. Learn to clean it programmatically instead of manually editing cells.</p>
+    <div class="path-tags">
+      <span class="path-tag">TRIM</span><span class="path-tag">CLEAN</span><span class="path-tag">SUBSTITUTE</span>
+      <span class="path-tag">LEFT/RIGHT/MID</span><span class="path-tag">TEXT</span><span class="path-tag">FIND</span>
+    </div>
+  </div>
+
+  <div class="path-step" data-num="4">
+    <h3>Conditional Aggregation</h3>
+    <p>Build the kind of analysis that answers "how much did we sell in Delhi in Q1?" instantly.</p>
+    <div class="path-tags">
+      <span class="path-tag">COUNTIF/COUNTIFS</span><span class="path-tag">SUMIF/SUMIFS</span>
+      <span class="path-tag">AVERAGEIF/AVERAGEIFS</span><span class="path-tag">SUMPRODUCT</span>
+    </div>
+  </div>
+
+  <div class="path-step" data-num="5">
+    <h3>Pivot Tables & Charts</h3>
+    <p>PivotTables are the single most productive feature for data summarization. Master them before anything else visual.</p>
+    <div class="path-tags">
+      <span class="path-tag">PivotTable</span><span class="path-tag">PivotChart</span><span class="path-tag">Slicers</span>
+      <span class="path-tag">Calculated Fields</span><span class="path-tag">Value Summarization</span>
+    </div>
+  </div>
+
+  <div class="path-step" data-num="6">
+    <h3>Dashboards & Dynamic Arrays</h3>
+    <p>Build interactive reports using Excel's new dynamic array functions (FILTER, SORT, UNIQUE) and conditional formatting.</p>
+    <div class="path-tags">
+      <span class="path-tag">FILTER</span><span class="path-tag">SORT/SORTBY</span><span class="path-tag">UNIQUE</span>
+      <span class="path-tag">Conditional Formatting</span><span class="path-tag">Sparklines</span><span class="path-tag">Named Ranges</span>
+    </div>
+  </div>
+
+  <div class="path-step" data-num="7">
+    <h3>Power Query & Power Pivot</h3>
+    <p>For large datasets (100K+ rows), Power Query automates data transformation and Power Pivot handles multi-table data models.</p>
+    <div class="path-tags">
+      <span class="path-tag">Power Query (ETL)</span><span class="path-tag">M Language</span>
+      <span class="path-tag">Power Pivot</span><span class="path-tag">DAX</span><span class="path-tag">Data Model</span>
+    </div>
+  </div>
+
+</div>
+</div><!-- end #learning-path -->
+
+<!-- ══════════════════════════════════════════
+     SECTION 3: INTERVIEW QUESTIONS
+══════════════════════════════════════════ -->
+<div class="divider"></div>
+
+<div id="interview">
+<div class="section-header">
+  <div class="section-icon" style="background:#eaf0fb;">💼</div>
+  <div><h2>Interview Questions</h2><div class="sub">60 real interview questions with model answers</div></div>
+</div>
+
+<div class="interview-section">
+  <div class="interview-category">🟢 Category 1 — Basic Formulas & Functions (Q1–Q12)</div>
+  <div class="iq-list">
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q1</span>
+        <span class="iq-q">What is the difference between COUNT, COUNTA, COUNTBLANK, and COUNTIF?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>COUNT</strong> = only numeric cells. <strong>COUNTA</strong> = any non-empty cell (text, numbers, dates). <strong>COUNTBLANK</strong> = empty cells only. <strong>COUNTIF</strong> = cells matching a condition.<br><br>
+          Example: In A1:A5 = [1, "Hello", "", TRUE, 42]<br>
+          • COUNT → 2 (only 1 and 42 are numbers)<br>
+          • COUNTA → 4 (1, Hello, TRUE, 42 — not the blank)<br>
+          • COUNTBLANK → 1 (the empty cell)<br>
+          • COUNTIF(A1:A5,">10") → 1 (only 42)
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q2</span>
+        <span class="iq-q">How does VLOOKUP differ from HLOOKUP?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          VLOOKUP (Vertical) searches the FIRST COLUMN of a table, going down rows to find a match, then returns a value from a column to the RIGHT.<br><br>
+          HLOOKUP (Horizontal) searches the FIRST ROW of a table, going across columns to find a match, then returns a value from a row BELOW.<br><br>
+          In practice: if your data is in a normal table (columns = fields, rows = records), use VLOOKUP. HLOOKUP is rarely used. Both are superseded by XLOOKUP in modern Excel.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q3</span>
+        <span class="iq-q">What is the difference between relative, absolute, and mixed cell references?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>Relative (A1)</strong>: Changes when copied. =A1+B1, when copied down, becomes =A2+B2.<br>
+          <strong>Absolute ($A$1)</strong>: Never changes. =A1*$B$1, when copied anywhere, always references B1 (like a fixed tax rate).<br>
+          <strong>Mixed ($A1 or A$1)</strong>: One part fixed. $A1 = column A locked, row changes. A$1 = row 1 locked, column changes.<br><br>
+          Shortcut: Press <code>F4</code> to cycle between A1 → $A$1 → A$1 → $A1.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q4</span>
+        <span class="iq-q">What happens when you use TRUE vs FALSE in VLOOKUP's range_lookup argument?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>FALSE (Exact Match)</strong>: Finds an exact match. Returns #N/A if not found. Used for IDs, names, codes. ALWAYS use FALSE unless you specifically need approximate.<br><br>
+          <strong>TRUE (Approximate Match)</strong>: Requires the first column to be sorted in ASCENDING order. Returns the largest value that is less than or equal to the lookup value. Used for tax slabs, salary bands, grade ranges.<br><br>
+          ⚠ Most interview mistakes: Using TRUE without sorting the lookup column = wrong results with no error warning.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q5</span>
+        <span class="iq-q">How is INDEX-MATCH better than VLOOKUP?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          INDEX-MATCH advantages over VLOOKUP:<br>
+          1. <strong>Can look LEFT</strong>: VLOOKUP only returns columns to the RIGHT of the lookup column. INDEX-MATCH can return any column.<br>
+          2. <strong>No column count needed</strong>: VLOOKUP requires you to count which column to return (fragile if you insert columns). INDEX-MATCH references the actual return column.<br>
+          3. <strong>Faster with large datasets</strong>: VLOOKUP locks the entire table array; INDEX-MATCH only scans the lookup column.<br>
+          4. <strong>Two-way lookup</strong>: <code>=INDEX(C:C,MATCH(F2,A:A,0))</code> — can match both row and column dynamically.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q6</span>
+        <span class="iq-q">What is SUMPRODUCT and why is it so useful?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          SUMPRODUCT multiplies corresponding elements in arrays and sums the products. It's powerful because:<br>
+          1. Multi-condition sum/count without Ctrl+Shift+Enter: <code>=SUMPRODUCT((A:A="Delhi")*(B:B>100)*C:C)</code><br>
+          2. Weighted average: <code>=SUMPRODUCT(Qty*Price)/SUM(Qty)</code><br>
+          3. Count distinct values: <code>=SUMPRODUCT(1/COUNTIF(A2:A100,A2:A100))</code><br>
+          4. Works with arrays natively — TRUE=1, FALSE=0, so conditions become filters.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q7</span>
+        <span class="iq-q">What is the order of arguments in SUMIFS vs SUMIF?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          This is one of the most commonly asked trap questions!<br><br>
+          <strong>SUMIF:</strong> =SUMIF(criteria_range, criteria, <em>sum_range LAST</em>)<br>
+          <strong>SUMIFS:</strong> =SUMIFS(<em>sum_range FIRST</em>, criteria_range1, criteria1, ...)<br><br>
+          In SUMIFS, the sum_range comes FIRST. This trips people up because the argument order is completely different. Same applies to AVERAGEIF vs AVERAGEIFS.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q8</span>
+        <span class="iq-q">How do wildcards work in COUNTIF and related functions?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Two wildcards in Excel:<br>
+          <strong>* (asterisk)</strong>: Matches any number of characters<br>
+          • "Delhi*" → starts with Delhi<br>
+          • "*Ltd" → ends with Ltd<br>
+          • "*pvt*" → contains pvt anywhere<br><br>
+          <strong>? (question mark)</strong>: Matches exactly ONE character<br>
+          • "A????" → 5 characters starting with A<br><br>
+          Works in: COUNTIF, SUMIF, VLOOKUP, XLOOKUP, SEARCH, MATCH<br>
+          Does NOT work in: FIND (use SEARCH instead)
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q9</span>
+        <span class="iq-q">What is an array formula and when would you use Ctrl+Shift+Enter?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          An array formula operates on multiple values simultaneously instead of one cell at a time. In older Excel (pre-365), you press <strong>Ctrl+Shift+Enter</strong> instead of Enter — it wraps the formula in { } braces.<br><br>
+          Use cases:<br>
+          • Sum with multiple conditions before SUMIFS existed<br>
+          • <code>{=SUM(IF(A2:A100="Delhi",B2:B100,0))}</code><br>
+          • <code>{=MAX(IF(A:A="Delhi",B:B))}</code> — Max with a condition<br><br>
+          In Excel 365, dynamic arrays eliminated the need for most CSE formulas. SUMPRODUCT also works without CSE.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q10</span>
+        <span class="iq-q">How do you count unique values in a range?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Multiple approaches:<br>
+          1. <strong>Excel 365</strong>: <code>=COUNTA(UNIQUE(A2:A100))</code> — cleanest way<br>
+          2. <strong>SUMPRODUCT</strong>: <code>=SUMPRODUCT(1/COUNTIF(A2:A100,A2:A100))</code> — works in all versions, but fails if there are blanks. With blank handling: <code>=SUMPRODUCT((A2:A100<>"")/COUNTIF(A2:A100,IF(A2:A100="","x",A2:A100)))</code><br>
+          3. <strong>PivotTable</strong>: Use "Distinct Count" in Value Field Settings (requires Data Model)
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q11</span>
+        <span class="iq-q">What is the difference between IFERROR and IFNA?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>IFERROR</strong> catches ALL errors: #N/A, #VALUE!, #REF!, #DIV/0!, #NUM!, #NAME?, #NULL!<br>
+          <strong>IFNA</strong> catches ONLY the #N/A error (not found in lookups)<br><br>
+          Best practice: Use <strong>IFNA with lookups</strong> (VLOOKUP, XLOOKUP). This way, if your formula has a real syntax error (like a wrong range reference), you'll still see it and fix it. IFERROR would hide it.<br><br>
+          <code>=IFNA(XLOOKUP(E2,A:A,B:B), "Not Found")</code> ← Preferred
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q12</span>
+        <span class="iq-q">How do you find duplicates in a column using formulas?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Multiple approaches:<br>
+          1. <strong>COUNTIF flag</strong>: <code>=IF(COUNTIF(A:A,A2)>1,"Duplicate","Unique")</code><br>
+          2. <strong>First occurrence flag</strong>: <code>=IF(COUNTIF(A$2:A2,A2)>1,"Duplicate","")</code> — marks all AFTER the first<br>
+          3. <strong>Conditional Formatting</strong>: Home → Conditional Formatting → Highlight Cell Rules → Duplicate Values (fastest visual method)<br>
+          4. <strong>Excel 365</strong>: <code>=UNIQUE(A2:A100,,TRUE)</code> — returns values that appear EXACTLY ONCE
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="interview-section">
+  <div class="interview-category">🔵 Category 2 — Data Cleaning & Transformation (Q13–Q24)</div>
+  <div class="iq-list">
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q13</span>
+        <span class="iq-q">A column has numbers stored as text. How do you fix it?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Numbers stored as text show a green triangle warning and left-align. Ways to convert:<br>
+          1. <strong>Multiply by 1</strong>: <code>=A2*1</code> or <code>=VALUE(A2)</code><br>
+          2. <strong>Paste Special</strong>: Copy a blank cell → Select your range → Paste Special → Multiply<br>
+          3. <strong>Text to Columns</strong>: Data → Text to Columns → Finish (simplest for bulk)<br>
+          4. <strong>Power Query</strong>: Right-click column → Change Type → Whole Number<br><br>
+          Always verify by checking cell alignment (numbers right-align by default) and that SUM works.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q14</span>
+        <span class="iq-q">How would you extract the domain from email addresses like "john@company.com"?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <code>=MID(A2, FIND("@",A2)+1, LEN(A2)-FIND("@",A2))</code><br><br>
+          Breaking it down:<br>
+          • FIND("@",A2) → finds position of @ (e.g., 5)<br>
+          • +1 → start AFTER the @<br>
+          • LEN(A2)-FIND("@",A2) → how many chars remain after @<br>
+          • MID pulls them out → "company.com"<br><br>
+          To extract just domain without TLD: add another FIND(".") layer.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q15</span>
+        <span class="iq-q">What is Flash Fill and when does it work better than formulas?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Flash Fill (Ctrl+E) detects a pattern from your examples and fills the rest automatically. It's a machine-learning-based feature, not a formula.<br><br>
+          Works great for: splitting "John Kumar" into first/last name, reformatting dates like "20240101" → "01-Jan-2024", extracting parts from consistent strings.<br><br>
+          Limitation: It's <strong>static</strong> — if source data changes, Flash Fill results don't update. For live, updating reports, use formulas. Flash Fill is perfect for one-time data cleaning tasks.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q16</span>
+        <span class="iq-q">How do you convert a text date like "20240115" into a proper Excel date?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <code>=DATE(LEFT(A2,4), MID(A2,5,2), RIGHT(A2,2))</code><br><br>
+          This extracts year (first 4), month (middle 2), day (last 2) and builds a proper date serial number.<br><br>
+          Alternative: Data → Text to Columns → Date format YMD<br>
+          Power Query: Change Type → Date (handles most formats automatically)<br><br>
+          After conversion, format as date (Ctrl+1) — Excel stores dates as serial numbers (Jan 1, 1900 = 1).
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q17</span>
+        <span class="iq-q">What does TRIM not remove, and how do you handle non-breaking spaces?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          TRIM removes regular spaces (CHAR(32)) but NOT non-breaking spaces (CHAR(160)), which are common in web-scraped data.<br><br>
+          To handle non-breaking spaces:<br>
+          <code>=TRIM(SUBSTITUTE(A2,CHAR(160)," "))</code><br><br>
+          Full cleaning formula for imported data:<br>
+          <code>=TRIM(CLEAN(SUBSTITUTE(SUBSTITUTE(A2,CHAR(160)," "),CHAR(10)," ")))</code><br><br>
+          This removes non-breaking spaces, line feeds (CHAR(10)), and extra whitespace.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q18</span>
+        <span class="iq-q">How do you split a full name into first name and last name?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          For "John Kumar" in A2:<br>
+          <strong>First name:</strong> <code>=LEFT(A2, FIND(" ",A2)-1)</code> → "John"<br>
+          <strong>Last name:</strong> <code>=MID(A2, FIND(" ",A2)+1, LEN(A2))</code> → "Kumar"<br><br>
+          For names with middle names ("John Paul Kumar"):<br>
+          <strong>First:</strong> <code>=LEFT(A2, FIND(" ",A2)-1)</code> → "John"<br>
+          <strong>Last:</strong> <code>=MID(A2, FIND(" ",A2, FIND(" ",A2)+1)+1, LEN(A2))</code> → "Kumar"<br><br>
+          Quickest method for one-time task: Flash Fill (Ctrl+E)
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q19</span>
+        <span class="iq-q">How do you remove all special characters from a string?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          There's no single formula for this in vanilla Excel. Options:<br>
+          1. <strong>Nested SUBSTITUTE</strong> (for known characters):<br>
+          <code>=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2,"#",""),"/",""),"@","")</code><br><br>
+          2. <strong>Power Query</strong>: Use "Text.Remove" with a list of characters — much more elegant for complex cases<br><br>
+          3. <strong>VBA/Regex</strong>: For pattern-based removal like removing all non-alphanumeric characters<br><br>
+          Best practice answer in an interview: "For structured data I use nested SUBSTITUTE; for complex or bulk cleaning I'd use Power Query."
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q20</span>
+        <span class="iq-q">What is Power Query and how is it different from formulas?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Power Query is an ETL (Extract, Transform, Load) tool built into Excel. Key differences from formulas:<br><br>
+          • <strong>Repeatable</strong>: Refresh button re-runs the entire transformation on new data<br>
+          • <strong>Non-destructive</strong>: Original data stays untouched; a separate "Queries" panel holds the steps<br>
+          • <strong>Handles large data</strong>: Can connect to databases, APIs, folders of files<br>
+          • <strong>Steps-based UI</strong>: Each transformation is a visible step (like a recipe)<br>
+          • <strong>No array formulas</strong>: All operations work on entire columns naturally<br><br>
+          Use Power Query for: combining multiple files, unpivoting data, complex column splitting, joining tables.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q21</span>
+        <span class="iq-q">How do you handle #N/A errors in a VLOOKUP across two sheets?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Wrap with IFNA:<br>
+          <code>=IFNA(VLOOKUP(A2,Sheet2!A:B,2,FALSE),"Not Found")</code><br><br>
+          Or use XLOOKUP (has built-in error handling):<br>
+          <code>=XLOOKUP(A2,Sheet2!A:A,Sheet2!B:B,"Not Found")</code><br><br>
+          Cross-sheet syntax: <code>SheetName!Range</code>. If sheet name has spaces: <code>'Sheet Name'!A:B</code><br><br>
+          Pro tip: If many items are "Not Found," investigate why — possible data type mismatch (text vs number ID), extra spaces, or different formats in the two sheets.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q22</span>
+        <span class="iq-q">How do you consolidate data from multiple sheets into one using formulas?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Multiple approaches by complexity:<br>
+          1. <strong>3D Reference</strong>: <code>=SUM(Jan:Dec!B5)</code> — sums cell B5 across all sheets from Jan to Dec (sheets must be identically structured)<br>
+          2. <strong>INDIRECT</strong>: <code>=INDIRECT(A2&"!B2")</code> where A2 contains the sheet name — dynamic but volatile (recalculates every change)<br>
+          3. <strong>Power Query</strong>: Get Data → From Sheet → Append Queries → Append all sheets automatically (best for growing data)<br>
+          4. <strong>VBA</strong>: For complex consolidation with different structures
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q23</span>
+        <span class="iq-q">What is INDIRECT and when would you use it?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          INDIRECT converts a text string into a live cell reference.<br>
+          <code>=INDIRECT("A1")</code> = same as =A1<br>
+          <code>=INDIRECT(B2)</code> = uses the text in B2 as a reference<br><br>
+          Use cases:<br>
+          • Dynamic sheet reference: <code>=INDIRECT(A2&"!B5")</code> where A2 = "January"<br>
+          • Dynamic named range: <code>=INDIRECT(C2)</code> where C2 = a named range name<br>
+          • Dependent dropdown lists<br><br>
+          ⚠ <strong>Warning</strong>: INDIRECT is volatile — it recalculates on every worksheet change, slowing down large workbooks. Use sparingly.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q24</span>
+        <span class="iq-q">How do you compare two lists to find what's in List A but not in List B?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Formula approach: <code>=IFERROR(MATCH(A2,C:C,0),"Not in List B")</code><br>
+          If MATCH returns a number, it's found. If #N/A → not found.<br><br>
+          Or: <code>=IF(COUNTIF(C:C,A2)=0,"Missing","Found")</code><br><br>
+          Excel 365: <code>=FILTER(A2:A100, ISNA(MATCH(A2:A100,C2:C100,0)))</code> — returns the actual missing items as a spilled list<br><br>
+          Fastest visual method: Use Conditional Formatting with a COUNTIF rule to highlight differences.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="interview-section">
+  <div class="interview-category">🟡 Category 3 — PivotTables & Data Analysis (Q25–Q36)</div>
+  <div class="iq-list">
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q25</span>
+        <span class="iq-q">What is a PivotTable and what are its four areas?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          A PivotTable is an interactive summarization tool that lets you analyze large datasets by dragging fields into four areas:<br><br>
+          • <strong>Rows</strong>: Groups data vertically (e.g., product names, regions)<br>
+          • <strong>Columns</strong>: Groups data horizontally (e.g., quarters, years)<br>
+          • <strong>Values</strong>: Aggregates the data (sum, count, average, etc.)<br>
+          • <strong>Filters</strong>: Top-level filter applied to the entire PivotTable<br><br>
+          Create: Select data → Insert → PivotTable. Refresh: Right-click → Refresh, or Alt+F5.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q26</span>
+        <span class="iq-q">How do you show values as % of total in a PivotTable?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Right-click on any value in the Values area → "Show Values As" → Choose from:<br>
+          • <strong>% of Grand Total</strong>: Each cell as % of overall total<br>
+          • <strong>% of Column Total</strong>: Each cell as % of its column<br>
+          • <strong>% of Row Total</strong>: Each cell as % of its row<br>
+          • <strong>% of Parent Row/Column</strong>: Useful for hierarchical data<br>
+          • <strong>Running Total In</strong>: Cumulative percentage<br><br>
+          You can have the same field twice — once as Sum, once as % — by dragging it to Values area twice.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q27</span>
+        <span class="iq-q">What is the difference between a Calculated Field and a Calculated Item in a PivotTable?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>Calculated Field</strong>: A new "virtual" column derived from existing data fields using a formula. Example: "Profit" = Revenue - Cost. Added in PivotTable Analyze → Calculations → Fields, Items & Sets → Calculated Field.<br><br>
+          <strong>Calculated Item</strong>: A new item within a row/column field, derived from other items. Example: "North+South" = combining two region totals. Added via Calculated Item option.<br><br>
+          Key difference: Calculated Field works on entire columns; Calculated Item works on specific items within a dimension.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q28</span>
+        <span class="iq-q">How do you group dates by month and year in a PivotTable?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Right-click on any date in the Row/Column area → Group → Select grouping options (Years, Quarters, Months, Days).<br><br>
+          ⚠ If grouping is greyed out: your date column has mixed types (some text, some actual dates). Fix by ensuring all cells are real date values (no blanks, no text).<br><br>
+          For custom fiscal year grouping, use a helper column with a MONTH formula, or use Power Query to add a "Fiscal Month" column before loading to PivotTable.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q29</span>
+        <span class="iq-q">What is a slicer and how is it different from a filter?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          A slicer is a visual, clickable filter panel for PivotTables (and Tables). Differences from the PivotTable filter field:<br><br>
+          • <strong>Visual</strong>: Shows all available options as buttons (no dropdown needed)<br>
+          • <strong>Multi-table</strong>: One slicer can control multiple PivotTables simultaneously (Report Connections)<br>
+          • <strong>Dashboard-friendly</strong>: Better UX for business stakeholders<br>
+          • <strong>Timeline</strong>: A date-specific slicer that lets you scroll through time periods<br><br>
+          Insert slicer: PivotTable Analyze → Insert Slicer → Select field. Connect to multiple tables: Right-click slicer → Report Connections.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q30</span>
+        <span class="iq-q">What is "Distinct Count" in PivotTable and how do you enable it?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Distinct Count counts unique values (vs COUNT which counts all). It's only available when your PivotTable is based on the Excel Data Model.<br><br>
+          To enable:<br>
+          1. When creating PivotTable: check "Add this data to the Data Model"<br>
+          2. In Value Field Settings → Summarize Values By → Distinct Count<br><br>
+          Example: Count distinct customers who placed orders (not total orders). Without Data Model, use <code>=SUMPRODUCT(1/COUNTIFS(...))</code> as an alternative.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q31</span>
+        <span class="iq-q">What is the GETPIVOTDATA function?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          GETPIVOTDATA extracts a specific value from a PivotTable by specifying the data field and item combinations.<br><br>
+          <code>=GETPIVOTDATA("Sales",$A$3,"Region","Delhi","Month","Jan")</code><br><br>
+          It appears automatically when you click a PivotTable cell in a formula. It's useful for building reports that stay correct even when PivotTable layout changes.<br><br>
+          To turn off auto-GETPIVOTDATA: PivotTable Analyze → Options → Generate GetPivotData (uncheck). Then cell references work normally.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q32</span>
+        <span class="iq-q">How would you build a sales YoY (year-over-year) comparison in a PivotTable?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Method 1 — Using "Show Values As":<br>
+          Add Sales field twice → Second one: Show Values As → "% Difference From" → Base Field: Year → Base Item: Previous<br><br>
+          Method 2 — Calculated Field:<br>
+          Add a Calculated Field: Growth = (CurrentYear - PreviousYear) / PreviousYear<br><br>
+          Method 3 — Power Pivot (DAX):<br>
+          <code>YoY% = DIVIDE([Sales] - CALCULATE([Sales],SAMEPERIODLASTYEAR(Date[Date])), CALCULATE([Sales],SAMEPERIODLASTYEAR(Date[Date])))</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q33</span>
+        <span class="iq-q">What is the difference between a PivotTable and a data Table (Ctrl+T)?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>Excel Table (Ctrl+T)</strong>: Structured data container. Auto-expands formulas, enables filters/sorting, creates structured references like Table1[Sales]. Static — shows raw data.<br><br>
+          <strong>PivotTable</strong>: Summary and analysis view. Groups, aggregates, and cross-tabulates data. Dynamic layout (drag fields to reorganize). Doesn't change source data.<br><br>
+          Best practice: Store data in a Table (structured, auto-expanding), then build PivotTables from that Table as your analysis layer.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q34</span>
+        <span class="iq-q">How do you rank items in a PivotTable?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Method 1 — Show Values As → Rank:<br>
+          Right-click value → Show Values As → "Rank Largest to Smallest" or "Smallest to Largest" → Base Field (what dimension to rank within)<br><br>
+          Method 2 — Sort the PivotTable:<br>
+          Right-click on any value → Sort → Sort Largest to Smallest<br><br>
+          Method 3 — RANK formula outside PivotTable:<br>
+          <code>=RANK(B2,$B$2:$B$20,0)</code> → 0 = descending (largest = rank 1)<br>
+          <code>=RANK.EQ</code> or <code>=RANK.AVG</code> for tied values
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q35</span>
+        <span class="iq-q">How would you calculate running total (cumulative sum) in a PivotTable?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Right-click on a Value cell → Show Values As → "Running Total In" → choose the base field (e.g., Month or Date).<br><br>
+          For formulas outside PivotTable:<br>
+          <code>=SUM($B$2:B2)</code> — use mixed reference (absolute start, relative end), then drag down<br><br>
+          For a DAX measure (Power Pivot):<br>
+          <code>Cumulative Sales = CALCULATE([Sales],FILTER(ALL(Date),Date[Date]<=MAX(Date[Date])))</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q36</span>
+        <span class="iq-q">What is a Pareto Chart and how do you create one in Excel?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          A Pareto Chart combines a bar chart (values descending) with a line chart showing cumulative %. It visualizes the 80/20 principle — often 20% of causes drive 80% of effects.<br><br>
+          Quick method (Excel 2016+): Select data → Insert → Statistical Charts → Pareto<br><br>
+          Manual method:<br>
+          1. Sort data descending by value<br>
+          2. Add cumulative % column: <code>=SUM($B$2:B2)/SUM($B$2:$B$20)</code><br>
+          3. Create combo chart: Bars for values, Line for cumulative % on secondary axis<br>
+          4. Add 80% reference line
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="interview-section">
+  <div class="interview-category">🟠 Category 4 — Advanced & Scenario-Based (Q37–Q50)</div>
+  <div class="iq-list">
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q37</span>
+        <span class="iq-q">How do you handle a two-way lookup (matching both a row and column)?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Use INDEX-MATCH-MATCH:<br>
+          <code>=INDEX(B2:E10, MATCH(G2, A2:A10, 0), MATCH(H2, B1:E1, 0))</code><br><br>
+          Where G2 = row lookup value, H2 = column lookup value<br><br>
+          Or with XLOOKUP nested:<br>
+          <code>=XLOOKUP(G2, A2:A10, XLOOKUP(H2, B1:E1, B2:E10))</code><br><br>
+          Example: Find sales for Region "Delhi" and Month "March" in a cross-tab table.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q38</span>
+        <span class="iq-q">You have 500,000 rows and your workbook is very slow. What do you do?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Performance optimization steps:<br>
+          1. <strong>Avoid volatile functions</strong>: Remove INDIRECT, OFFSET, NOW, TODAY from large loops<br>
+          2. <strong>Replace VLOOKUP with INDEX-MATCH</strong>: Scans only one column vs entire table<br>
+          3. <strong>Switch to Manual Calculation</strong>: Formulas → Calculation Options → Manual (Ctrl+Alt+F9 to recalculate)<br>
+          4. <strong>Use Power Query</strong>: Processes data outside Excel's calculation engine<br>
+          5. <strong>Convert formulas to values</strong>: For static data, paste as Values<br>
+          6. <strong>Limit conditional formatting</strong>: Applying to entire columns is very slow<br>
+          7. <strong>Use Excel Tables</strong>: Structured references are faster than whole-column references (A:A)
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q39</span>
+        <span class="iq-q">How do you create a dynamic dropdown list that updates automatically?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Steps for a dynamic dropdown:<br>
+          1. Source list in a column (e.g., Sheet2!A1:A100)<br>
+          2. Create a named range: =OFFSET(Sheet2!$A$1,0,0,COUNTA(Sheet2!$A:$A),1)<br>
+          3. Data Validation: List → Source = your named range name<br><br>
+          Excel 365 approach:<br>
+          1. In a helper cell: <code>=SORT(UNIQUE(Sheet2!A:A))</code><br>
+          2. Name that spill range<br>
+          3. Use it as dropdown source<br><br>
+          Dependent dropdowns: Use INDIRECT with named ranges matching the first dropdown values.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q40</span>
+        <span class="iq-q">Explain what a spill range is and what the # symbol means in Excel 365.</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          In Excel 365, dynamic array formulas "spill" their results into adjacent cells automatically. The cell where you enter the formula is called the "spill anchor".<br><br>
+          The <strong># operator</strong> references the entire spill range dynamically:<br>
+          • Enter <code>=UNIQUE(A2:A100)</code> in cell E2 → Results spill into E2:E15 (say)<br>
+          • Reference all results: <code>=E2#</code> → Automatically expands/contracts<br><br>
+          <strong>#SPILL! error</strong>: Occurs when cells in the spill range are not empty. Clear them to fix.<br><br>
+          This replaces the need for CSE array formulas in almost all cases.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q41</span>
+        <span class="iq-q">How would you calculate the weighted average of students' scores across different subjects with different credit hours?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <code>=SUMPRODUCT(Scores, CreditHours) / SUM(CreditHours)</code><br><br>
+          Example: Scores in B2:B6, Credit hours in C2:C6<br>
+          <code>=SUMPRODUCT(B2:B6, C2:C6) / SUM(C2:C6)</code><br><br>
+          This multiplies each score by its weight, sums them all, then divides by total weight.<br><br>
+          A simple AVERAGE would give wrong result if subjects have different weights. SUMPRODUCT is the correct weighted average formula — used in GPA calculations, investment portfolio returns, and survey analysis.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q42</span>
+        <span class="iq-q">How do you use Goal Seek and what is it used for?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Goal Seek finds the input value needed to achieve a target output. It works backwards from a result.<br><br>
+          Steps: Data → What-If Analysis → Goal Seek<br>
+          • Set Cell: The formula cell with your output<br>
+          • To Value: Your target (e.g., 100000)<br>
+          • By Changing Cell: The input you want to adjust<br><br>
+          Real example: "How many units do I need to sell to reach ₹10L profit?"<br>
+          Set Cell = Profit formula, To Value = 1000000, By Changing Cell = Units Sold<br><br>
+          Limitation: Only changes ONE input variable. For multiple variables, use Solver.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q43</span>
+        <span class="iq-q">What is a Data Table (one-variable and two-variable) in Excel?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          A What-If Data Table calculates formula results across multiple input values in a structured grid.<br><br>
+          <strong>One-variable</strong>: Shows results for different values of ONE input. Example: Loan EMI at different interest rates (5%, 7%, 9%, 11%).<br><br>
+          <strong>Two-variable</strong>: Shows results for combinations of TWO inputs. Example: EMI across combinations of interest rate (rows) and loan tenure (columns).<br><br>
+          Setup: Enter formula in corner, input values in row/column → Data → What-If Analysis → Data Table → specify Row Input Cell and/or Column Input Cell.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q44</span>
+        <span class="iq-q">How do you protect formulas from being edited while keeping data entry cells open?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Step by step:<br>
+          1. Select ALL cells: Ctrl+A → Format Cells (Ctrl+1) → Protection → Uncheck "Locked"<br>
+          2. Select only formula cells: Ctrl+G → Special → Formulas → Format Cells → Check "Locked"<br>
+          3. Review → Protect Sheet → Set password → Choose what users can do<br><br>
+          This way: formula cells are locked (protected), data entry cells are unlocked (editable).<br><br>
+          Optional: Check "Hidden" in step 2 to also hide formulas from view in the formula bar.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q45</span>
+        <span class="iq-q">How would you build a dynamic dashboard that updates when new data is added?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Best practice architecture:<br>
+          1. <strong>Data Layer</strong>: Raw data in an Excel Table (Ctrl+T) — auto-expands<br>
+          2. <strong>Analysis Layer</strong>: PivotTables sourced from the Table — refresh with Alt+F5<br>
+          3. <strong>Dashboard Layer</strong>: Charts + KPI cards linked to PivotTables + Slicers/Timelines<br>
+          4. <strong>Automation</strong>: VBA macro on file open: <code>ActiveWorkbook.RefreshAll</code><br><br>
+          For formula-based dashboards: Use OFFSET or Excel 365's dynamic arrays (FILTER/SORT/UNIQUE) with named ranges that auto-expand.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q46</span>
+        <span class="iq-q">What is the CHOOSE function and give a practical use case?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          CHOOSE returns a value from a list based on an index number.<br>
+          <code>=CHOOSE(index_num, val1, val2, val3, ...)</code><br><br>
+          Practical use: Convert month number to quarter<br>
+          <code>=CHOOSE(MONTH(A2),"Q1","Q1","Q1","Q2","Q2","Q2","Q3","Q3","Q3","Q4","Q4","Q4")</code><br><br>
+          More efficient than nested IFs for indexed lists. Also useful for dynamic chart titles, switching between different calculation methods based on a dropdown selection.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q47</span>
+        <span class="iq-q">How do you calculate compound interest, EMI, and future value in Excel?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>Compound Interest</strong>: <code>=P*(1+r/n)^(n*t)</code><br>
+          Or: <code>=FV(rate/12, months, 0, -principal)</code><br><br>
+          <strong>EMI (Loan Payment)</strong>: <code>=PMT(rate/12, months, -principal)</code><br>
+          Example: ₹10L loan, 8% p.a., 5 years: <code>=PMT(0.08/12, 60, -1000000)</code> → ₹20,276/month<br><br>
+          <strong>Future Value</strong>: <code>=FV(rate, nper, pmt, [pv])</code><br>
+          SIP example: ₹5000/month at 12% for 10 years: <code>=FV(0.12/12, 120, -5000)</code> → ₹11.6L
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q48</span>
+        <span class="iq-q">What is conditional formatting and give 3 advanced use cases?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Conditional formatting automatically changes cell appearance based on values or formulas.<br><br>
+          Advanced use cases:<br>
+          1. <strong>Heat map</strong>: Color scales on a sales matrix (red=low, green=high)<br>
+          2. <strong>Row highlight based on condition</strong>: Apply rule to entire row when status = "Overdue" using formula <code>=$C2="Overdue"</code> (absolute column, relative row)<br>
+          3. <strong>Gantt chart</strong>: Highlight cells between start and end date using <code>=AND(D$1>=$B2,D$1<=$C2)</code><br>
+          4. <strong>Top/bottom N values</strong>: Automatically highlight top 10 performers<br>
+          5. <strong>Data bars and icon sets</strong>: Quick visual indicators without charts
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q49</span>
+        <span class="iq-q">How would you identify and remove duplicate rows from a dataset?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Multiple methods:<br>
+          1. <strong>Built-in tool</strong>: Data → Remove Duplicates → Select columns to check. Fastest for straightforward cases.<br>
+          2. <strong>Formula approach</strong>: Add helper column <code>=COUNTIFS($A$2:A2,A2,$B$2:B2,B2)</code> → Filter where value &gt; 1 → Delete those rows<br>
+          3. <strong>Excel 365</strong>: <code>=UNIQUE(A2:D100)</code> returns deduplicated range<br>
+          4. <strong>Power Query</strong>: Home → Remove Rows → Remove Duplicates (based on selected columns)<br><br>
+          Best practice: Always back up data before removing duplicates. The built-in tool keeps first occurrence by default.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q50</span>
+        <span class="iq-q">What is the difference between XLOOKUP and VLOOKUP? When would you still use VLOOKUP?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          XLOOKUP advantages over VLOOKUP:<br>
+          • No column index number needed<br>
+          • Can search right-to-left (return columns to the LEFT)<br>
+          • Built-in [if_not_found] argument — no need for IFERROR wrapper<br>
+          • Can return multiple adjacent columns at once<br>
+          • Supports exact, approximate, wildcard, and binary search modes<br>
+          • Default is exact match (VLOOKUP default is TRUE/approximate — dangerous!)<br><br>
+          When to still use VLOOKUP:<br>
+          • Working with Excel 2016 or older (XLOOKUP only in 365/2021+)<br>
+          • Sending files to clients who may not have 365<br>
+          • Team has established VLOOKUP conventions
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q51</span>
+        <span class="iq-q">What are the main Excel error types and what does each mean?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          <strong>#DIV/0!</strong>: Dividing by zero or empty cell. Fix: =IFERROR(A/B, 0)<br>
+          <strong>#N/A</strong>: Value not found in lookup. Fix: IFNA or verify data<br>
+          <strong>#VALUE!</strong>: Wrong data type (math on text). Fix: Check cell types<br>
+          <strong>#REF!</strong>: Reference deleted. Fix: Undo delete or update references<br>
+          <strong>#NAME?</strong>: Unrecognized function name (typo). Fix: Check spelling<br>
+          <strong>#NUM!</strong>: Invalid numeric operation (e.g., SQRT of negative). Fix: Check input values<br>
+          <strong>#NULL!</strong>: Space used instead of comma between ranges<br>
+          <strong>######</strong>: Column too narrow to display value — widen the column
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q52</span>
+        <span class="iq-q">How do you perform a fuzzy match (approximate text match) in Excel?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Native Excel options are limited, but approaches:<br>
+          1. <strong>Wildcards in VLOOKUP/XLOOKUP</strong>: <code>=VLOOKUP("*"&A2&"*",B:C,2,FALSE)</code><br>
+          2. <strong>SEARCH-based match</strong>: <code>=IFERROR(MATCH("*"&A2&"*",B:B,0),"No match")</code><br>
+          3. <strong>Power Query Fuzzy Merge</strong>: Merge Queries → Fuzzy matching → Set similarity threshold (0–1). Best built-in option for name matching.<br>
+          4. <strong>Soundex/SUMPRODUCT approach</strong>: Complex formulas for phonetic matching<br><br>
+          For serious fuzzy matching, Power Query's Fuzzy Merge is the recommended answer.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q53</span>
+        <span class="iq-q">How do you create a heat map in Excel without a plugin?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Using Conditional Formatting Color Scales:<br>
+          1. Select the data range<br>
+          2. Home → Conditional Formatting → Color Scales → Choose 3-color scale (Red-Yellow-Green)<br>
+          3. Minimum = red (lowest), Midpoint = yellow, Maximum = green (highest)<br><br>
+          Customize: Edit Rule → Set exact values for min/mid/max instead of "Lowest/Highest" (useful when you want 0 = red, 100 = green with custom midpoint).<br><br>
+          For a geographical heat map: Use Excel's Map Chart (Insert → Maps → Filled Map) with country/state names.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q54</span>
+        <span class="iq-q">What is the best way to transpose data (rows to columns) in Excel?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Three methods:<br>
+          1. <strong>Paste Special (static)</strong>: Copy data → Right-click destination → Paste Special → Transpose. One-time, creates a copy.<br>
+          2. <strong>TRANSPOSE function (dynamic)</strong>: <code>=TRANSPOSE(A1:D5)</code> — Select the correct size range first, Ctrl+Shift+Enter in old Excel. In 365, just enter normally and it spills.<br>
+          3. <strong>Power Query (best for large data)</strong>: Transform → Transpose<br><br>
+          When data can change: use TRANSPOSE formula or Power Query. For one-time: Paste Special is fastest.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q55</span>
+        <span class="iq-q">How do you calculate a running total that resets each month?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Use SUMIFS with conditions on the month and year:<br>
+          <code>=SUMIFS($C$2:C2, $A$2:A2, MONTH(A2), $B$2:B2, YEAR(A2))</code><br><br>
+          Where A = date, B = year, C = sales<br><br>
+          Alternative: <code>=SUMPRODUCT((MONTH($A$2:A2)=MONTH(A2))*(YEAR($A$2:A2)=YEAR(A2))*$C$2:C2)</code><br><br>
+          Key: The expanding range <code>$C$2:C2</code> (absolute start, relative end) grows as you drag down, but the MONTH condition ensures only matching months are summed.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q56</span>
+        <span class="iq-q">What are the main limitations of Excel as a data analysis tool?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Key limitations:<br>
+          1. <strong>Row limit</strong>: 1,048,576 rows maximum per sheet<br>
+          2. <strong>Collaboration</strong>: Multiple users editing simultaneously is problematic (vs Google Sheets)<br>
+          3. <strong>Version control</strong>: No built-in audit trail for changes<br>
+          4. <strong>Reproducibility</strong>: Manual steps are hard to document and repeat<br>
+          5. <strong>No statistical modeling</strong>: Limited vs R/Python for advanced ML/statistics<br>
+          6. <strong>Human error</strong>: Easy to accidentally overwrite formulas<br>
+          7. <strong>Performance</strong>: Slows significantly with complex formulas on large datasets<br><br>
+          When to use Excel: structured reporting, quick analysis, financial models. Switch to Python/SQL for 1M+ rows or complex analysis.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q57</span>
+        <span class="iq-q">How do you do a multi-level sort in Excel?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Data → Sort → Add Level<br><br>
+          Example: Sort by Region (A-Z) first, then within each region sort by Sales (largest to smallest):<br>
+          Level 1: Column = Region, Order = A-Z<br>
+          Level 2: Column = Sales, Order = Largest to Smallest<br><br>
+          The order of levels matters: Level 1 is the primary sort key. Excel respects the order top-to-bottom.<br><br>
+          For formula-based sorting (365): <code>=SORTBY(A2:C100, A2:A100, 1, C2:C100, -1)</code> — sort by A ascending, then C descending. Dynamic and auto-updates.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q58</span>
+        <span class="iq-q">Explain structured table references and why they're better than normal cell references.</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          When you convert a range to an Excel Table (Ctrl+T), you can reference it using structured syntax:<br>
+          <code>=SUM(SalesTable[Revenue])</code> instead of <code>=SUM(B:B)</code><br><br>
+          Benefits:<br>
+          • <strong>Self-documenting</strong>: Column name in formula is readable<br>
+          • <strong>Auto-expand</strong>: When new rows are added, formulas automatically include them<br>
+          • <strong>Calculated columns</strong>: Enter formula once, it fills entire column automatically<br>
+          • <strong>Special references</strong>: [@Revenue] = current row's Revenue value; [#Headers] = header row; [#All] = entire table including headers
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q59</span>
+        <span class="iq-q">What is the SEQUENCE function and how would you use it?</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          SEQUENCE generates an array of sequential numbers.<br>
+          <code>=SEQUENCE(rows, [cols], [start], [step])</code><br><br>
+          Examples:<br>
+          <code>=SEQUENCE(10)</code> → 1,2,3,...10 (vertically)<br>
+          <code>=SEQUENCE(1,10)</code> → 1,2,3,...10 (horizontally)<br>
+          <code>=SEQUENCE(5,1,0,10)</code> → 0,10,20,30,40<br>
+          <code>=TODAY()-SEQUENCE(7)</code> → Last 7 days' dates<br>
+          <code>=TEXT(DATE(2024,SEQUENCE(12),1),"MMM")</code> → Jan,Feb,...Dec<br><br>
+          Combine with FILTER/SORT/UNIQUE for powerful dynamic reporting.
+        </div>
+      </div>
+    </div>
+
+    <div class="iq-item">
+      <div class="iq-question" onclick="toggleIQ(this)">
+        <span class="iq-num">Q60</span>
+        <span class="iq-q">Walk me through how you'd clean and analyze a messy sales dataset from scratch.</span>
+        <span class="iq-toggle">+</span>
+      </div>
+      <div class="iq-answer">
+        <div class="ans-block">
+          Step-by-step process (this is a great "tell me about your process" answer):<br><br>
+          <strong>1. Understand the data</strong>: How many rows? What columns? Source system? Expected date range?<br>
+          <strong>2. Check data types</strong>: Are dates real dates? Are numbers stored as text? Use ISNUMBER/ISTEXT checks.<br>
+          <strong>3. Handle missing values</strong>: COUNTBLANK per column. Decide: fill, flag, or remove blanks based on business context.<br>
+          <strong>4. Remove duplicates</strong>: Check for full row duplicates AND partial duplicates on key fields (e.g., duplicate Order IDs).<br>
+          <strong>5. Standardize text</strong>: TRIM, PROPER/UPPER/LOWER, SUBSTITUTE for inconsistent values ("delhi" vs "Delhi" vs "DELHI").<br>
+          <strong>6. Validate ranges</strong>: Sales &lt; 0? Dates in the future? Use COUNTIF with conditions to flag outliers.<br>
+          <strong>7. Enrich data</strong>: Add calculated columns (Month, Quarter, Region Category, etc.)<br>
+          <strong>8. Analyze</strong>: PivotTables for summary, charts for visualization, key formulas for KPIs.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end #interview -->
+
+<!-- ══════════════════════════════════════════
+     SECTION 4: QUIZ
+══════════════════════════════════════════ -->
+<div class="divider"></div>
+
+<div id="quiz-section">
+<div class="section-header">
+  <div class="section-icon" style="background:#fff8e6;">🧠</div>
+  <div><h2>Knowledge Quiz</h2><div class="sub">20 questions to test your Excel mastery</div></div>
+</div>
+
+<div class="quiz-card">
+  <div class="quiz-top">
+    <h2>Excel Data Analyst Quiz</h2>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress-fill" style="width:5%"></div></div>
+      <span class="quiz-progress-text" id="progress-text">1 / 20</span>
+    </div>
+    <div class="quiz-score-display" id="score-display">Score: 0 / 0</div>
+  </div>
+
+  <div class="quiz-body" id="quiz-body">
+    <!-- Questions injected here -->
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5: CHEAT SHEET
+══════════════════════════════════════════ -->
+<div class="divider"></div>
+
+<div id="cheatsheet">
+<div class="section-header">
+  <div class="section-icon" style="background:#e8f5ee;">⚡</div>
+  <div><h2>Quick Reference Cheat Sheet</h2><div class="sub">All formulas at a glance</div></div>
+</div>
+
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:0 0 12px;color:var(--green-dark)">📐 Math & Stats</h3>
+<div class="cheat-grid" style="margin-bottom:24px">
+  <div class="cheat-item"><span class="fn">=SUM(range)</span><span class="desc">Total of all numbers</span></div>
+  <div class="cheat-item"><span class="fn">=AVERAGE(range)</span><span class="desc">Mean value</span></div>
+  <div class="cheat-item"><span class="fn">=COUNT(range)</span><span class="desc">Count numbers only</span></div>
+  <div class="cheat-item"><span class="fn">=COUNTA(range)</span><span class="desc">Count non-empty cells</span></div>
+  <div class="cheat-item"><span class="fn">=MAX(range)</span><span class="desc">Largest value</span></div>
+  <div class="cheat-item"><span class="fn">=MIN(range)</span><span class="desc">Smallest value</span></div>
+  <div class="cheat-item"><span class="fn">=ROUND(n,2)</span><span class="desc">Round to 2 decimals</span></div>
+  <div class="cheat-item"><span class="fn">=STDEV.S(range)</span><span class="desc">Sample std deviation</span></div>
+  <div class="cheat-item"><span class="fn">=PERCENTILE(r,0.9)</span><span class="desc">90th percentile</span></div>
+  <div class="cheat-item"><span class="fn">=MEDIAN(range)</span><span class="desc">Middle value</span></div>
+  <div class="cheat-item"><span class="fn">=SUMPRODUCT(a,b)</span><span class="desc">Multi-condition sum</span></div>
+  <div class="cheat-item"><span class="fn">=RANK.EQ(v,r,0)</span><span class="desc">Rank descending</span></div>
+</div>
+
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:0 0 12px;color:var(--green-dark)">🔀 Logic</h3>
+<div class="cheat-grid" style="margin-bottom:24px">
+  <div class="cheat-item"><span class="fn">=IF(cond,a,b)</span><span class="desc">Basic condition</span></div>
+  <div class="cheat-item"><span class="fn">=IFS(c1,v1,...)</span><span class="desc">Multiple conditions</span></div>
+  <div class="cheat-item"><span class="fn">=AND(c1,c2)</span><span class="desc">All must be true</span></div>
+  <div class="cheat-item"><span class="fn">=OR(c1,c2)</span><span class="desc">Any can be true</span></div>
+  <div class="cheat-item"><span class="fn">=IFERROR(f,v)</span><span class="desc">Catch all errors</span></div>
+  <div class="cheat-item"><span class="fn">=IFNA(f,v)</span><span class="desc">Catch #N/A only</span></div>
+</div>
+
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:0 0 12px;color:var(--green-dark)">🔍 Lookups</h3>
+<div class="cheat-grid" style="margin-bottom:24px">
+  <div class="cheat-item"><span class="fn">=XLOOKUP(v,l,r)</span><span class="desc">Modern lookup ✓</span></div>
+  <div class="cheat-item"><span class="fn">=VLOOKUP(v,t,c,0)</span><span class="desc">Vertical lookup</span></div>
+  <div class="cheat-item"><span class="fn">=INDEX(r,MATCH(v,l,0))</span><span class="desc">Flexible lookup</span></div>
+  <div class="cheat-item"><span class="fn">=MATCH(v,range,0)</span><span class="desc">Find row position</span></div>
+  <div class="cheat-item"><span class="fn">=OFFSET(r,rows,cols)</span><span class="desc">Relative reference</span></div>
+  <div class="cheat-item"><span class="fn">=INDIRECT("A1")</span><span class="desc">Dynamic reference</span></div>
+</div>
+
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:0 0 12px;color:var(--green-dark)">📈 Conditional Aggregation</h3>
+<div class="cheat-grid" style="margin-bottom:24px">
+  <div class="cheat-item"><span class="fn">=COUNTIF(r,c)</span><span class="desc">Count with 1 condition</span></div>
+  <div class="cheat-item"><span class="fn">=COUNTIFS(r1,c1,...)</span><span class="desc">Count multiple conditions</span></div>
+  <div class="cheat-item"><span class="fn">=SUMIF(r,c,sr)</span><span class="desc">Sum with 1 condition</span></div>
+  <div class="cheat-item"><span class="fn">=SUMIFS(sr,r1,c1,...)</span><span class="desc">Sum multiple conditions</span></div>
+  <div class="cheat-item"><span class="fn">=AVERAGEIF(r,c,ar)</span><span class="desc">Average with condition</span></div>
+  <div class="cheat-item"><span class="fn">=AVERAGEIFS(ar,...)</span><span class="desc">Average multi-condition</span></div>
+</div>
+
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:0 0 12px;color:var(--green-dark)">✏️ Text</h3>
+<div class="cheat-grid" style="margin-bottom:24px">
+  <div class="cheat-item"><span class="fn">=LEFT(t,n)</span><span class="desc">First n characters</span></div>
+  <div class="cheat-item"><span class="fn">=RIGHT(t,n)</span><span class="desc">Last n characters</span></div>
+  <div class="cheat-item"><span class="fn">=MID(t,s,n)</span><span class="desc">Middle characters</span></div>
+  <div class="cheat-item"><span class="fn">=LEN(text)</span><span class="desc">Character count</span></div>
+  <div class="cheat-item"><span class="fn">=TRIM(text)</span><span class="desc">Remove extra spaces</span></div>
+  <div class="cheat-item"><span class="fn">=CLEAN(text)</span><span class="desc">Remove non-printable</span></div>
+  <div class="cheat-item"><span class="fn">=SUBSTITUTE(t,o,n)</span><span class="desc">Replace text</span></div>
+  <div class="cheat-item"><span class="fn">=TEXTJOIN(",",T,r)</span><span class="desc">Join with separator</span></div>
+  <div class="cheat-item"><span class="fn">=TEXT(n,"#,##0")</span><span class="desc">Format as string</span></div>
+  <div class="cheat-item"><span class="fn">=VALUE(text)</span><span class="desc">Convert to number</span></div>
+  <div class="cheat-item"><span class="fn">=FIND(f,t)</span><span class="desc">Find position (case-sensitive)</span></div>
+  <div class="cheat-item"><span class="fn">=SEARCH(f,t)</span><span class="desc">Find position (not case-sensitive)</span></div>
+</div>
+
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:0 0 12px;color:var(--green-dark)">⚡ Dynamic Arrays (Excel 365)</h3>
+<div class="cheat-grid" style="margin-bottom:24px">
+  <div class="cheat-item"><span class="fn">=FILTER(a,include)</span><span class="desc">Filter rows dynamically</span></div>
+  <div class="cheat-item"><span class="fn">=SORT(a,col,-1)</span><span class="desc">Sort descending</span></div>
+  <div class="cheat-item"><span class="fn">=SORTBY(a,by,order)</span><span class="desc">Sort by another column</span></div>
+  <div class="cheat-item"><span class="fn">=UNIQUE(range)</span><span class="desc">Distinct values</span></div>
+  <div class="cheat-item"><span class="fn">=SEQUENCE(10)</span><span class="desc">Generate 1–10</span></div>
+  <div class="cheat-item"><span class="fn">=LET(x,val,calc)</span><span class="desc">Define variables</span></div>
+</div>
+
+<!-- Keyboard shortcuts table -->
+<h3 style="font-family:'Syne',sans-serif;font-size:15px;margin:24px 0 12px;color:var(--green-dark)">⌨️ Essential Keyboard Shortcuts</h3>
+<table class="tips-table">
+  <thead><tr><th>Shortcut</th><th>Action</th><th>Shortcut</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><code>Ctrl+T</code></td><td>Convert to Excel Table</td><td><code>Ctrl+Shift+L</code></td><td>Toggle AutoFilter</td></tr>
+    <tr><td><code>Ctrl+1</code></td><td>Format Cells dialog</td><td><code>F4</code></td><td>Toggle $absolute$ reference</td></tr>
+    <tr><td><code>Alt+F5</code></td><td>Refresh all PivotTables</td><td><code>Ctrl+E</code></td><td>Flash Fill</td></tr>
+    <tr><td><code>Ctrl+`</code></td><td>Toggle formula view</td><td><code>Ctrl+Shift+Enter</code></td><td>Array formula</td></tr>
+    <tr><td><code>Ctrl+F3</code></td><td>Name Manager</td><td><code>Alt+Enter</code></td><td>Line break in cell</td></tr>
+    <tr><td><code>Ctrl+G → Special</code></td><td>Go to blanks/formulas</td><td><code>Ctrl+Shift+~</code></td><td>General number format</td></tr>
+  </tbody>
+</table>
+
+</div><!-- end #cheatsheet -->
+</main>
+
+<footer>
+  Built for aspiring data analysts — master these formulas and no Excel interview will catch you off guard.
+</footer>
+
+<script>
+// ── NAV ACTIVE STATE ──
+function setActive(el) {
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── SCROLL SPY ──
+const sections = ['formulas','learning-path','interview','quiz-section','cheatsheet'];
+window.addEventListener('scroll', () => {
+  const scrollPos = window.scrollY + 100;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollPos && el.offsetTop + el.offsetHeight > scrollPos) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`nav a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+});
+
+// ── INTERVIEW ACCORDION ──
+function toggleIQ(header) {
+  const answer = header.nextElementSibling;
+  const toggle = header.querySelector('.iq-toggle');
+  const isOpen = answer.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.iq-answer.open').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.iq-toggle.open').forEach(t => t.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    toggle.classList.add('open');
+  }
+}
+
+// ── QUIZ DATA ──
+const questions = [
+  {
+    cat: "Lookups",
+    q: "What does the last argument (range_lookup) mean in VLOOKUP when set to FALSE?",
+    code: "=VLOOKUP(E2, A:B, 2, FALSE)",
+    opts: ["Sort the table before searching","Return an exact match only","Return approximate match","Search from bottom to top"],
+    ans: 1,
+    exp: "FALSE means exact match — the function will return #N/A if the value is not found exactly. TRUE (or omitting the argument) means approximate match, which requires the first column to be sorted ascending."
+  },
+  {
+    cat: "Formulas",
+    q: "In SUMIFS, where does the sum_range appear in the argument order?",
+    code: "=SUMIFS(?, ?, ?, ...)",
+    opts: ["Last argument","Second argument","First argument","Third argument"],
+    ans: 2,
+    exp: "SUMIFS places the sum_range FIRST: =SUMIFS(sum_range, criteria_range1, criteria1, ...). This is opposite to SUMIF where sum_range is last. This trips up many candidates in interviews!"
+  },
+  {
+    cat: "Errors",
+    q: "What does the #N/A error in Excel typically indicate?",
+    code: null,
+    opts: ["Division by zero","Value not found in a lookup","Invalid formula syntax","Column is too narrow"],
+    ans: 1,
+    exp: "#N/A means 'Not Available' — a value cannot be found. Most commonly seen in VLOOKUP/XLOOKUP when the lookup value doesn't exist in the search range. Use IFNA() to handle it gracefully."
+  },
+  {
+    cat: "Dynamic Arrays",
+    q: "Which Excel 365 function extracts rows from a range that match a condition?",
+    code: null,
+    opts: ["EXTRACT", "FILTER", "QUERY", "SELECT"],
+    ans: 1,
+    exp: "FILTER returns only the rows matching a condition: =FILTER(A2:D100, B2:B100='Delhi'). It spills results dynamically. Use * for AND logic and + for OR logic in the include parameter."
+  },
+  {
+    cat: "Text Functions",
+    q: "What is the result of =LEFT('MUM-2024-001', 3)?",
+    code: "=LEFT('MUM-2024-001', 3)",
+    opts: ["MUM", "MUM-", "001", "2024"],
+    ans: 0,
+    exp: "LEFT extracts the first N characters from the left. LEFT('MUM-2024-001', 3) returns the first 3 characters: 'MUM'. Use MID to extract from the middle, and RIGHT to extract from the end."
+  },
+  {
+    cat: "Lookups",
+    q: "Which formula combination allows you to look UP and to the LEFT (return a column before the search column)?",
+    code: null,
+    opts: ["VLOOKUP with negative col_index","HLOOKUP","INDEX + MATCH","OFFSET only"],
+    ans: 2,
+    exp: "INDEX-MATCH (and XLOOKUP) can return values from ANY column, including those to the LEFT of the lookup column. VLOOKUP can only return columns to the RIGHT. This is one of the key advantages of INDEX-MATCH."
+  },
+  {
+    cat: "PivotTables",
+    q: "What should you do first when a PivotTable's date grouping option is greyed out?",
+    code: null,
+    opts: ["Restart Excel","Ensure all date cells are real dates (not text)","Add more rows to data","Sort the date column"],
+    ans: 1,
+    exp: "Date grouping is greyed out when the date column contains text values or blanks mixed with actual dates. Fix by converting all text-dates to real date values (use Text to Columns or DATEVALUE function), and ensure no blank cells exist in the column."
+  },
+  {
+    cat: "Formulas",
+    q: "What does TRIM() NOT remove?",
+    code: null,
+    opts: ["Spaces at the start of text","Spaces at the end of text","Extra spaces between words","Non-breaking spaces (CHAR 160)"],
+    ans: 3,
+    exp: "TRIM removes leading, trailing, and extra in-between spaces (regular space = CHAR(32)). It does NOT remove non-breaking spaces (CHAR(160)) which are common in copy-pasted web data. Fix: =TRIM(SUBSTITUTE(A2, CHAR(160), ' '))"
+  },
+  {
+    cat: "References",
+    q: "What does pressing F4 do when you're editing a cell reference in a formula?",
+    code: null,
+    opts: ["Deletes the reference","Cycles between A1, $A$1, A$1, $A1","Opens Find dialog","Pastes formula"],
+    ans: 1,
+    exp: "F4 cycles through reference types: A1 (relative) → $A$1 (absolute) → A$1 (row absolute) → $A1 (column absolute) → A1 again. Use when you need to lock parts of a reference before copying formulas."
+  },
+  {
+    cat: "Aggregation",
+    q: "Which formula correctly counts rows where Region = 'Delhi' AND Sales > 100?",
+    code: null,
+    opts: ["=COUNTIF(A:A,'Delhi') + COUNTIF(B:B,'>100')","=COUNTIFS(A:A,'Delhi',B:B,'>100')","=COUNT(IF(A:A='Delhi',IF(B:B>100,1)))","=SUMIF(A:A,'Delhi',B:B)>100"],
+    ans: 1,
+    exp: "COUNTIFS handles multiple conditions: =COUNTIFS(range1, criteria1, range2, criteria2, ...). The first option adds counts separately (wrong — would double count). COUNTIFS properly intersects both conditions."
+  },
+  {
+    cat: "Dynamic Arrays",
+    q: "What does the # symbol mean after a cell reference in Excel 365?",
+    code: "=SORT(E2#)",
+    opts: ["An error","References the entire spill range from E2","Absolute reference","Named range operator"],
+    ans: 1,
+    exp: "The # (spill operator) references the entire spill range starting from that cell. E2# means 'all cells in the dynamic array that spilled from E2.' This is useful when you want to reference the output of UNIQUE, FILTER, or other dynamic functions."
+  },
+  {
+    cat: "Formulas",
+    q: "What is the correct formula to calculate a weighted average of scores (B2:B6) with weights (C2:C6)?",
+    code: null,
+    opts: ["=AVERAGE(B2:B6)","=SUM(B2:B6)/SUM(C2:C6)","=SUMPRODUCT(B2:B6,C2:C6)/SUM(C2:C6)","=SUM(B2:B6*C2:C6)"],
+    ans: 2,
+    exp: "Weighted average = SUMPRODUCT(values, weights) / SUM(weights). SUMPRODUCT multiplies each value by its weight and sums the products. Dividing by total weight normalizes the result. A plain AVERAGE ignores the weights entirely."
+  },
+  {
+    cat: "Date Functions",
+    q: "Which function is undocumented in Excel but widely used for calculating exact age in years?",
+    code: null,
+    opts: ["YEARFRAC","NETWORKDAYS","DATEDIF","EOMONTH"],
+    ans: 2,
+    exp: "DATEDIF is intentionally hidden from Excel's function autocomplete (it was inherited from Lotus 1-2-3), but it still works perfectly. =DATEDIF(DOB, TODAY(), 'Y') calculates exact age in complete years. You must type it manually without autocomplete help."
+  },
+  {
+    cat: "Errors",
+    q: "What is the best practice difference between IFERROR and IFNA when used with lookups?",
+    code: null,
+    opts: ["They are identical in behavior","IFERROR only works with VLOOKUP","IFNA only catches #N/A, so real errors still show; IFERROR hides all errors","IFNA is only for text errors"],
+    ans: 2,
+    exp: "IFNA only catches #N/A errors (value not found). IFERROR catches ALL errors including real formula mistakes (#REF!, #VALUE!, etc.). Use IFNA with lookups so that if you accidentally point to a wrong range, the #REF! error is still visible for debugging. IFERROR would hide that."
+  },
+  {
+    cat: "Formulas",
+    q: "In this CHOOSE formula, what will it return if A2 contains the date for a day in April?",
+    code: "=CHOOSE(MONTH(A2),'Q1','Q1','Q1','Q2','Q2','Q2','Q3','Q3','Q3','Q4','Q4','Q4')",
+    opts: ["Q1","Q2","Q3","Q4"],
+    ans: 1,
+    exp: "MONTH(A2) for any April date returns 4. CHOOSE with index 4 returns the 4th value in the list, which is 'Q2'. This is an elegant way to convert month numbers to quarters: months 1-3=Q1, 4-6=Q2, 7-9=Q3, 10-12=Q4."
+  },
+  {
+    cat: "Text Functions",
+    q: "What is the key difference between FIND and SEARCH?",
+    code: null,
+    opts: ["FIND returns position, SEARCH returns the text","FIND is case-sensitive, SEARCH is not","FIND works with wildcards, SEARCH does not","SEARCH is older and deprecated"],
+    ans: 1,
+    exp: "FIND is case-sensitive ('a' ≠ 'A') and does NOT support wildcards. SEARCH is case-insensitive and supports wildcards (* and ?). Both return the position (number) of the found text. In most business data cleaning, SEARCH is more practical."
+  },
+  {
+    cat: "PivotTables",
+    q: "How do you make ONE slicer control MULTIPLE PivotTables simultaneously?",
+    code: null,
+    opts: ["Create separate slicers for each PivotTable","Right-click slicer → Report Connections → check all PivotTables","It's not possible in Excel","Link PivotTables using VLOOKUP"],
+    ans: 1,
+    exp: "Right-click the slicer → 'Report Connections' (or 'PivotTable Connections') → Check all PivotTables you want it to control. This is a key dashboard feature — one slicer for Region/Month filters all charts simultaneously without any VBA."
+  },
+  {
+    cat: "References",
+    q: "What is the difference between a Volatile and Non-Volatile function in Excel?",
+    code: null,
+    opts: ["Volatile functions have bugs","Volatile functions recalculate on EVERY worksheet change, even unrelated ones; non-volatile only recalculate when dependencies change","Non-volatile functions are faster for lookups","Volatile functions only work on numbers"],
+    ans: 1,
+    exp: "Volatile functions (NOW, TODAY, RAND, OFFSET, INDIRECT) recalculate every single time Excel recalculates the workbook, even for unrelated changes. This slows down large files. Non-volatile functions only recalculate when their input cells change. Avoid volatile functions in large datasets."
+  },
+  {
+    cat: "Dynamic Arrays",
+    q: "Which dynamic array function would you use to get a sorted list of unique regions, updated automatically as new data is added?",
+    code: null,
+    opts: ["=VLOOKUP(UNIQUE(A:A))","=SORT(UNIQUE(A2:A100))","=UNIQUE(SORT(A2:A100))","=FILTER(UNIQUE(A:A))"],
+    ans: 1,
+    exp: "=SORT(UNIQUE(A2:A100)) — UNIQUE extracts distinct values, then SORT arranges them alphabetically. The order matters: UNIQUE first (to deduplicate), then SORT (to order). Both can be nested this way. Results spill dynamically and update automatically when source data changes."
+  },
+  {
+    cat: "Best Practices",
+    q: "When would you choose Power Query over Excel formulas for data transformation?",
+    code: null,
+    opts: ["Never — formulas are always better","When data is under 100 rows","When you need a repeatable, refreshable transformation on large/complex data from external sources","Only when using Mac Excel"],
+    ans: 2,
+    exp: "Power Query excels at: (1) Repeatable ETL that refreshes with one click, (2) Combining multiple files/sheets, (3) Complex transformations (unpivot, fuzzy merge, custom columns), (4) Large datasets where formulas slow Excel down, (5) Connecting to databases and APIs. For simple one-time analysis, formulas are often faster to build."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = 0;
+let answered_flags = new Array(questions.length).fill(false);
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const fill = ((currentQ) / questions.length * 100) + 5;
+  document.getElementById('progress-fill').style.width = fill + '%';
+  document.getElementById('progress-text').textContent = (currentQ + 1) + ' / ' + questions.length;
+  document.getElementById('score-display').textContent = 'Score: ' + score + ' / ' + answered;
+
+  let html = `
+    <div class="quiz-question-box">
+      <div class="q-category">📌 ${q.cat}</div>
+      <div class="q-text">${q.q}</div>
+      ${q.code ? `<div class="q-code">${q.code}</div>` : ''}
+    </div>
+    <div class="options-grid" id="options-grid">
+      ${q.opts.map((opt, i) => `
+        <button class="option-btn" onclick="selectAnswer(${i})" data-idx="${i}">
+          <span class="option-letter">${['A','B','C','D'][i]}</span>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div id="feedback-box" style="display:none"></div>
+    <div class="quiz-actions">
+      <button class="skip-btn" id="skip-btn" onclick="skipQuestion()">Skip →</button>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()" disabled>
+        ${currentQ < questions.length - 1 ? 'Next Question →' : 'See Results 🏁'}
+      </button>
+    </div>
+  `;
+  document.getElementById('quiz-body').innerHTML = html;
+}
+
+function selectAnswer(idx) {
+  if (answered_flags[currentQ]) return;
+  answered_flags[currentQ] = true;
+  answered++;
+
+  const q = questions[currentQ];
+  const correct = q.ans;
+  const isCorrect = idx === correct;
+  if (isCorrect) score++;
+
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add(isCorrect && i === idx ? 'correct' : 'reveal-correct');
+    if (i === idx && !isCorrect) btn.classList.add('wrong');
+    if (i === correct && !isCorrect) btn.classList.add('reveal-correct');
+  });
+
+  const fb = document.getElementById('feedback-box');
+  fb.style.display = 'flex';
+  fb.className = 'feedback-box ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = `
+    <span class="feedback-icon">${isCorrect ? '✅' : '❌'}</span>
+    <div class="feedback-text">
+      <strong>${isCorrect ? 'Correct!' : 'Not quite!'}</strong>
+      ${q.exp}
+    </div>
+  `;
+
+  document.getElementById('score-display').textContent = 'Score: ' + score + ' / ' + answered;
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('skip-btn').disabled = true;
+}
+
+function skipQuestion() {
+  if (answered_flags[currentQ]) return;
+  answered_flags[currentQ] = true;
+  answered++;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const pct = Math.round((score / questions.length) * 100);
+  let title, sub;
+  if (pct >= 90) { title = "Excel Master! 🏆"; sub = "Outstanding! You're ready to ace any Excel interview."; }
+  else if (pct >= 75) { title = "Great Job! 🎯"; sub = "Strong Excel knowledge. Review the questions you missed."; }
+  else if (pct >= 55) { title = "Good Progress! 📈"; sub = "Solid foundation. Focus on the areas you missed and retake."; }
+  else { title = "Keep Practicing! 💪"; sub = "Review the handbook sections carefully and try again."; }
+
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-text').textContent = questions.length + ' / ' + questions.length;
+
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-result">
+      <div class="result-ring">
+        <span class="result-pct">${pct}%</span>
+        <span class="result-label">SCORE</span>
+      </div>
+      <h2 class="result-title">${title}</h2>
+      <p class="result-sub">${sub}</p>
+      <div class="result-breakdown">
+        <div class="breakdown-item"><span class="breakdown-num g">${score}</span><span class="breakdown-lbl">Correct</span></div>
+        <div class="breakdown-item"><span class="breakdown-num r">${questions.length - score}</span><span class="breakdown-lbl">Wrong / Skipped</span></div>
+        <div class="breakdown-item"><span class="breakdown-num b">${questions.length}</span><span class="breakdown-lbl">Total</span></div>
+      </div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 Retake Quiz</button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  score = 0;
+  answered = 0;
+  answered_flags = new Array(questions.length).fill(false);
+  renderQuestion();
+}
+
+// Init quiz
+renderQuestion();
+</script>
+</body>
+</html>
